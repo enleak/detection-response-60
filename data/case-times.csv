@@ -1,0 +1,9 @@
+case_id,priority,start,detected,contained,closed
+a,high,0,4,12,20
+b,low,7,22,52,57
+c,high,12,18,,
+d,low,25,24,38,48
+e,high,30,35,50,55
+f,high,36,,,
+g,low,40,70,80,
+h,high,48,58,88,99

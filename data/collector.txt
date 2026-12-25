@@ -1,0 +1,7 @@
+2026-09-03T09:00:01Z auth user=eva result=fail ip=192.0.2.3
+2026-09-03T09:00:02Z auth ip=198.51.100.7 result=ok user=ori
+2026-09-03T09:00:03Z auth user=kit result=fail
+2026-09-03T09:00:04Z sync jobs=4
+2026-09-03T09:00:05Z auth user=ori result=ok user=kit ip=192.0.2.2
+2026-09-03T09:00:06Z auth user=kit device=pc5 result=ok ip=192.0.2.8
+2026-09-03T09:00:07Z auth result=fail ip=192.0.2.3 user=

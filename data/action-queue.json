@@ -1,0 +1,80 @@
+{
+  "deliveries": [
+    {
+      "id": "q1",
+      "case": "a",
+      "action": "collect",
+      "target": "s1",
+      "approver": null
+    },
+    {
+      "id": "q2",
+      "case": "b",
+      "action": "hold",
+      "target": "s2",
+      "approver": null
+    },
+    {
+      "id": "q3",
+      "case": "c",
+      "action": "hold",
+      "target": "s3",
+      "approver": "lead"
+    },
+    {
+      "id": "q4",
+      "case": "d",
+      "action": "delete",
+      "target": "s4",
+      "approver": "lead"
+    },
+    {
+      "id": "q1",
+      "case": "a",
+      "action": "collect",
+      "target": "s1",
+      "approver": null
+    },
+    {
+      "id": "q5",
+      "case": "e",
+      "action": "collect",
+      "target": "",
+      "approver": null
+    },
+    {
+      "id": "q6",
+      "case": "f",
+      "action": "hold",
+      "target": "s6",
+      "approver": "lead"
+    },
+    {
+      "id": "q7",
+      "case": "g",
+      "action": "collect",
+      "target": "s7",
+      "approver": null
+    }
+  ],
+  "simulated_replies": {
+    "q1": [
+      200
+    ],
+    "q3": [
+      503,
+      200
+    ],
+    "q6": [
+      503,
+      503,
+      503
+    ],
+    "q7": [
+      403
+    ]
+  },
+  "prior_success": [
+    "q1"
+  ]
+}

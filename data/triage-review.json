@@ -1,0 +1,91 @@
+{
+  "facts": {
+    "f1": "Account ren signed in from device d7",
+    "f2": "Account kit viewed a report",
+    "f3": "No export exists for kit in the complete audit interval",
+    "f4": "Session s8 was held at minute 31",
+    "f5": "Device d7 is a shared workstation"
+  },
+  "claims": [
+    {
+      "id": "m1",
+      "statement": "Device d7 is shared",
+      "citation": "f5"
+    },
+    {
+      "id": "m2",
+      "statement": "Account kit exported a report in the audit interval",
+      "citation": "f3"
+    },
+    {
+      "id": "m3",
+      "statement": "Account ren signed in from device d7",
+      "citation": "f1"
+    },
+    {
+      "id": "m4",
+      "statement": "The session was held at minute 13",
+      "citation": "f4"
+    },
+    {
+      "id": "m5",
+      "statement": "An analyst approved the sign-in",
+      "citation": "f99"
+    },
+    {
+      "id": "m6",
+      "statement": "The export contained personal information",
+      "citation": "f2"
+    }
+  ],
+  "cases": [
+    {
+      "id": "t1",
+      "truth": "urgent",
+      "prediction": "urgent",
+      "minutes": 4
+    },
+    {
+      "id": "t2",
+      "truth": "routine",
+      "prediction": "urgent",
+      "minutes": 6
+    },
+    {
+      "id": "t3",
+      "truth": "urgent",
+      "prediction": "routine",
+      "minutes": 5
+    },
+    {
+      "id": "t4",
+      "truth": "routine",
+      "prediction": "routine",
+      "minutes": 2
+    },
+    {
+      "id": "t5",
+      "truth": "urgent",
+      "prediction": "review",
+      "minutes": 8
+    },
+    {
+      "id": "t6",
+      "truth": "routine",
+      "prediction": "review",
+      "minutes": 3
+    },
+    {
+      "id": "t7",
+      "truth": "urgent",
+      "prediction": "urgent",
+      "minutes": 4
+    },
+    {
+      "id": "t8",
+      "truth": "routine",
+      "prediction": "routine",
+      "minutes": 1
+    }
+  ]
+}

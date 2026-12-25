@@ -1,0 +1,42 @@
+[
+  {
+    "queue": "day",
+    "action": "open",
+    "id": "c1"
+  },
+  {
+    "queue": "night",
+    "action": "open",
+    "id": "c1"
+  },
+  {
+    "queue": "day",
+    "action": "open",
+    "id": "c2"
+  },
+  {
+    "queue": "day",
+    "action": "close",
+    "id": "c1"
+  },
+  {
+    "queue": "day",
+    "action": "close",
+    "id": "c1"
+  },
+  {
+    "queue": "night",
+    "action": "open",
+    "id": "c1"
+  },
+  {
+    "queue": "night",
+    "action": "close",
+    "id": "c3"
+  },
+  {
+    "queue": "day",
+    "action": "open",
+    "id": "c1"
+  }
+]

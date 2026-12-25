@@ -1,0 +1,17 @@
+id,day,user,device,rows,job
+a1,1,ren,d2,200,manual
+a2,1,ori,d3,10,manual
+a3,2,ren,d2,250,manual
+a4,2,ori,d7,12,manual
+a5,3,ren,d2,150,manual
+a6,3,ori,d3,8,manual
+a7,3,kit,d1,6,manual
+a8,2,ren,d5,5000,scheduled
+b1,4,ren,d5,1100,manual
+b2,4,ori,d3,90,manual
+b3,4,ori,d6,40,manual
+b4,4,kit,d9,750,manual
+b5,4,ren,d2,1800,scheduled
+b6,4,lee,d8,100,manual
+b7,4,ori,d7,20,manual
+b8,4,ren,d2,1000,manual

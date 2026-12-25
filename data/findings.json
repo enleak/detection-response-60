@@ -1,0 +1,106 @@
+{
+  "findings": [
+    {
+      "row": 1,
+      "host": " Edge ",
+      "score": "9.0",
+      "issues": [
+        "F-01",
+        "F-02"
+      ]
+    },
+    {
+      "row": 2,
+      "host": "edge",
+      "score": 7,
+      "issues": [
+        "F-02"
+      ]
+    },
+    {
+      "row": 3,
+      "host": "VAULT",
+      "score": " 6 ",
+      "issues": [
+        "F-01"
+      ]
+    },
+    {
+      "row": 4,
+      "host": "worker",
+      "score": 0,
+      "issues": [
+        "F-03"
+      ]
+    },
+    {
+      "row": 5,
+      "host": "vault",
+      "score": "bad",
+      "issues": [
+        "F-04"
+      ]
+    },
+    {
+      "row": 6,
+      "host": "  ",
+      "score": 10,
+      "issues": [
+        "F-03"
+      ]
+    },
+    {
+      "row": 7,
+      "host": "cache",
+      "score": 8,
+      "issues": [
+        "F-04",
+        "F-04"
+      ]
+    },
+    {
+      "row": 8,
+      "host": "lab",
+      "score": null,
+      "issues": [
+        "F-05"
+      ]
+    },
+    {
+      "row": 9,
+      "host": "worker",
+      "score": 11,
+      "issues": [
+        "F-05"
+      ]
+    },
+    {
+      "row": 10,
+      "host": "edge",
+      "score": 8,
+      "issues": []
+    }
+  ],
+  "inventory": [
+    {
+      "host": "edge",
+      "team": "ops"
+    },
+    {
+      "host": "vault",
+      "team": "ops"
+    },
+    {
+      "host": "worker",
+      "team": "apps"
+    },
+    {
+      "host": "lab",
+      "team": "apps"
+    }
+  ],
+  "watch": [
+    "F-01",
+    "F-04"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "alert": {"event":"p4","reason":"Unexpected export","as_of":"14:22"},
+  "sessions": [
+    {"id":"s1","minute":"13:53","user":"ori","device":"pc7","ip":"192.0.2.12"},
+    {"id":"s2","minute":"14:02","user":"eva","device":"pc4","ip":"192.0.2.12"},
+    {"id":"s3","minute":"14:05","user":"ori","device":"pc2","ip":"198.51.100.6"}
+  ],
+  "activity": [
+    {"id":"p1","minute":"14:04","session":"s2","action":"open report"},
+    {"id":"p4","minute":"14:16","session":"s3","action":"export report"},
+    {"id":"p3","minute":"14:13","session":"s3","action":"open report"},
+    {"id":"p2","minute":"14:06","session":"s1","action":"edit report"},
+    {"id":"p5","minute":"14:19","session":"s3","action":"sign out"},
+    {"id":"p6","minute":"14:20","session":"s9","action":"export report"}
+  ],
+  "changes": [
+    {"id":"c1","session":"s1","minute":"14:00","action":"grant editor"},
+    {"id":"c2","session":"s3","minute":"14:10","action":"grant reader"}
+  ]
+}

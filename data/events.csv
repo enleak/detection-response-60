@@ -1,0 +1,10 @@
+id,user,action,source
+x1, eva ,LOGIN,desktop
+x2,ori,read,console
+x3,,logout,mobile
+x4,kit,login
+x5,eva,read,"device, shared"
+x6,   ,,console
+x7,kit, Read ,mobile
+x8,ori,login,desktop,extra
+x9,eva,logout,desktop

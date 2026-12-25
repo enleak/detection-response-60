@@ -1,0 +1,10 @@
+id,minute,user,device,result
+a1,1,eva,edge,fail
+a2,2,kit,lab,ok
+a3,3,eva,edge,fail
+a4,4,ori,edge,ok
+a5,5,eva,lab,ok
+a6,5,ori,vault,fail
+a7,8,ori,vault,ok
+a8,9,eva,edge,fail
+a9,11,ori,vault,ok

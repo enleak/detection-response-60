@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Detection &amp; Response 60 · Python practice</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="challenges.js" defer></script>
+  <script src="telemetry.js" defer></script>
+  <script src="variants.js" defer></script>
+  <script src="datasets.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#challenges">Skip to challenges</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="#challenges">Detection <span>&amp;</span> Response 60</a>
+      <nav>
+        <button id="datasets" aria-label="Datasets" title="Datasets"><i data-icon="SQL"></i>Datasets</button>
+        <button id="help" aria-label="How it works" title="How it works"><i data-icon="help"></i>How it works</button>
+        <button id="account" aria-label="My progress" title="My progress"><i data-icon="chart"></i>My progress</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside id="filters" aria-label="Challenge filters">
+      <div class="between">
+        <h2><i data-icon="filters"></i>Filters</h2>
+        <button class="link" id="reset">Reset</button>
+      </div>
+      <div id="groups"></div>
+      <button id="apply" class="primary">Show results</button>
+    </aside>
+    <section id="challenges" tabindex="-1" aria-labelledby="page-title">
+      <div id="notice" role="status" hidden></div>
+      <div class="between intro">
+        <h1 id="page-title">Python practice</h1>
+        <button class="primary" id="next">Start practice <i data-icon="arrow"></i></button>
+      </div>
+      <p id="sub"><span id="summary"></span><a id="scope" class="link" href="#new">View 18 new challenges</a></p>
+      <div class="between progress"><strong>Completed <span id="total"></span></strong><span id="pct"></span></div>
+      <progress id="bar" aria-label="Challenges completed" value="0" max="60"></progress>
+      <div class="tools">
+        <label class="search"><i data-icon="search"></i><input id="query" type="search" aria-label="Search challenges" placeholder="Search challenges"><kbd>/</kbd></label>
+        <button id="show-filters" aria-expanded="false" aria-controls="filters"><i data-icon="filters"></i>Filters</button>
+        <label class="sort"><i data-icon="sort"></i><select aria-label="Group challenges" id="order">
+          <option value="topic">Group by topic</option>
+          <option value="difficulty">Group by difficulty</option>
+          <option value="minutes">Shortest first</option>
+          <option value="id">No grouping</option>
+        </select><i data-icon="down"></i></label>
+      </div>
+      <div id="matches" role="status" hidden></div>
+      <div id="rows"><p>Loading challenges…</p></div>
+      <footer><i data-icon="lock"></i><span id="privacy">Progress stays in this browser.</span><button id="backup" class="link">Export progress</button></footer>
+    </section>
+  </main>
+  <dialog id="panel" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button aria-label="Close" id="close"><i data-icon="close"></i></button></div>
+    <div id="body"></div>
+  </dialog>
+</body>
+</html>

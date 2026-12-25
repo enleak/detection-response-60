@@ -1,0 +1,68 @@
+{
+  "sources": {
+    "identity": "healthy",
+    "endpoint": "late",
+    "cloud": "healthy",
+    "email": "absent"
+  },
+  "coverage": [
+    {
+      "technique": "T1078",
+      "rule": "new_device",
+      "needs": [
+        "identity"
+      ],
+      "last_test": "pass"
+    },
+    {
+      "technique": "T1078",
+      "rule": "cross_check",
+      "needs": [
+        "identity",
+        "endpoint"
+      ],
+      "last_test": "pass"
+    },
+    {
+      "technique": "T1566",
+      "rule": "inbox",
+      "needs": [
+        "email"
+      ],
+      "last_test": "pass"
+    },
+    {
+      "technique": "T1530",
+      "rule": "storage_read",
+      "needs": [
+        "cloud"
+      ],
+      "last_test": "fail"
+    },
+    {
+      "technique": "T1098",
+      "rule": "role_change",
+      "needs": [
+        "identity",
+        "cloud"
+      ],
+      "last_test": "pass"
+    },
+    {
+      "technique": "T1059",
+      "rule": "script",
+      "needs": [
+        "endpoint"
+      ],
+      "last_test": "pass"
+    },
+    {
+      "technique": "T1098",
+      "rule": "admin_change",
+      "needs": [
+        "identity"
+      ],
+      "last_test": "unknown"
+    }
+  ]
+}

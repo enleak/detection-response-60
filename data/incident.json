@@ -1,0 +1,140 @@
+{
+  "opened_by": "n1",
+  "as_of": 38,
+  "records": [
+    {
+      "id": "n1",
+      "minute": 15,
+      "user": "ori",
+      "session": "s8",
+      "device": "d3",
+      "type": "alert",
+      "detail": "unusual export volume"
+    },
+    {
+      "id": "n2",
+      "minute": 0,
+      "user": "ori",
+      "session": "s8",
+      "device": "d3",
+      "type": "sign_in",
+      "detail": "new device"
+    },
+    {
+      "id": "n3",
+      "minute": 5,
+      "user": "ori",
+      "session": "s9",
+      "device": "d9",
+      "type": "sign_in",
+      "detail": "known device"
+    },
+    {
+      "id": "n4",
+      "minute": 10,
+      "user": "ori",
+      "session": "s8",
+      "device": "d3",
+      "type": "export",
+      "detail": "800 rows"
+    },
+    {
+      "id": "n5",
+      "minute": 11,
+      "user": "ren",
+      "session": "s6",
+      "device": "d3",
+      "type": "view",
+      "detail": "shared workstation"
+    },
+    {
+      "id": "n6",
+      "minute": 13,
+      "user": "ori",
+      "session": "s9",
+      "device": "d9",
+      "type": "view",
+      "detail": "scheduled review"
+    },
+    {
+      "id": "n7",
+      "minute": 18,
+      "user": "ori",
+      "session": "s8",
+      "device": "d3",
+      "type": "user_report",
+      "detail": "user denies starting this session"
+    },
+    {
+      "id": "n8",
+      "minute": 20,
+      "user": "ori",
+      "session": "s8",
+      "device": "d3",
+      "type": "request",
+      "detail": "session hold requested"
+    },
+    {
+      "id": "n9",
+      "minute": 22,
+      "user": "ori",
+      "session": "s8",
+      "device": "d3",
+      "type": "approval",
+      "detail": "session hold approved"
+    },
+    {
+      "id": "n10",
+      "minute": 31,
+      "user": "ori",
+      "session": "s8",
+      "device": "d3",
+      "type": "hold",
+      "detail": "session hold recorded"
+    },
+    {
+      "id": "n11",
+      "minute": 35,
+      "user": "ori",
+      "session": "s8",
+      "device": "d3",
+      "type": "check",
+      "detail": "access denied"
+    },
+    {
+      "id": "n12",
+      "minute": 36,
+      "user": "ori",
+      "session": "s9",
+      "device": "d9",
+      "type": "check",
+      "detail": "access allowed"
+    }
+  ],
+  "controls": [
+    {
+      "action": "collect_evidence",
+      "scope": "read only",
+      "approval": "none",
+      "rollback": "none"
+    },
+    {
+      "action": "hold_session",
+      "scope": "session",
+      "approval": "lead",
+      "rollback": "release after verification"
+    },
+    {
+      "action": "disable_account",
+      "scope": "all sessions",
+      "approval": "manager",
+      "rollback": "re-enable after verification"
+    },
+    {
+      "action": "isolate_device",
+      "scope": "all device users",
+      "approval": "manager",
+      "rollback": "restore connectivity after verification"
+    }
+  ]
+}

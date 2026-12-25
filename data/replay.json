@@ -1,0 +1,25 @@
+{
+  "schema": {
+    "action": ["grant", "revoke"],
+    "role": ["admin", "reader"],
+    "approved": [true, false],
+    "managed": [true, false]
+  },
+  "rules": {
+    "A": {"operation": "grant", "role": "admin"},
+    "B": {"action": "assign", "role": "admin"},
+    "C": {"action": "grant", "role": "admin"},
+    "D": {"action": "grant", "role": "admin", "approved": false},
+    "E": {"action": "revoke", "role": "reader"}
+  },
+  "events": [
+    {"id":"g1", "action":"grant", "role":"admin", "approved":false, "managed":true,  "incident":true},
+    {"id":"g2", "action":"grant", "role":"admin", "approved":true,  "managed":true,  "incident":false},
+    {"id":"g3", "action":"grant", "role":"admin", "approved":true,  "managed":false, "incident":true},
+    {"id":"g4", "action":"grant", "role":"admin", "approved":false, "managed":false, "incident":false},
+    {"id":"g5", "action":"grant", "role":"reader","approved":true,  "managed":true,  "incident":false},
+    {"id":"g6", "action":"grant", "role":"admin", "approved":true,  "managed":true,  "incident":false},
+    {"id":"g7", "action":"revoke","role":"admin", "approved":false, "managed":true,  "incident":false},
+    {"id":"g8", "action":"grant", "role":"admin", "approved":false, "managed":false, "incident":true}
+  ]
+}

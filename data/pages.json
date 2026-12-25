@@ -1,0 +1,39 @@
+{
+  "start": "p1",
+  "pages": {
+    "p1": {
+      "items": [
+        {
+          "id": "s1"
+        },
+        {
+          "id": "s2"
+        }
+      ],
+      "next": "p2"
+    },
+    "p2": {
+      "items": [
+        {
+          "id": "s2"
+        },
+        {
+          "id": "s3"
+        }
+      ],
+      "next": "p3"
+    },
+    "p3": {
+      "items": [
+        {
+          "id": "s4"
+        }
+      ],
+      "next": null
+    }
+  },
+  "query": {
+    "state": "open",
+    "source": "web proxy"
+  }
+}

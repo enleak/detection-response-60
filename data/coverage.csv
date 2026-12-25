@@ -1,0 +1,11 @@
+source,minute,events,missing_user
+identity,0,28,0
+identity,5,0,0
+identity,10,13,3
+identity,20,19,0
+identity,25,10,1
+endpoint,0,60,1
+endpoint,5,20,0
+endpoint,10,36,0
+endpoint,15,1,1
+endpoint,25,0,0

@@ -1,0 +1,145 @@
+{
+  "identity": [
+    {
+      "id": "i1",
+      "minute": 0,
+      "session": "s20",
+      "user": "ren",
+      "device": "d2",
+      "ip": "192.0.2.6"
+    },
+    {
+      "id": "i2",
+      "minute": 2,
+      "session": "s21",
+      "user": "ori",
+      "device": "d3",
+      "ip": "192.0.2.6"
+    },
+    {
+      "id": "i3",
+      "minute": 8,
+      "session": "s22",
+      "user": "ren",
+      "device": "d4",
+      "ip": "198.51.100.8"
+    },
+    {
+      "id": "i4",
+      "minute": 15,
+      "session": "s23",
+      "user": "kit",
+      "device": "d2",
+      "ip": "192.0.2.6"
+    }
+  ],
+  "endpoint": [
+    {
+      "id": "e5",
+      "minute": 11,
+      "device": "d4",
+      "pid": 50,
+      "parent_pid": 16,
+      "image": "viewer"
+    },
+    {
+      "id": "e1",
+      "minute": 0,
+      "device": "d2",
+      "pid": 10,
+      "parent_pid": null,
+      "image": "desktop"
+    },
+    {
+      "id": "e3",
+      "minute": 5,
+      "device": "d2",
+      "pid": 12,
+      "parent_pid": 11,
+      "image": "exporter"
+    },
+    {
+      "id": "e4",
+      "minute": 7,
+      "device": "d3",
+      "pid": 11,
+      "parent_pid": null,
+      "image": "report"
+    },
+    {
+      "id": "e2",
+      "minute": 1,
+      "device": "d2",
+      "pid": 11,
+      "parent_pid": 10,
+      "image": "report"
+    },
+    {
+      "id": "e6",
+      "minute": 16,
+      "device": "d2",
+      "pid": 13,
+      "parent_pid": 10,
+      "image": "sync"
+    },
+    {
+      "id": "e7",
+      "minute": 9,
+      "device": "d4",
+      "pid": 16,
+      "parent_pid": null,
+      "image": "desktop"
+    }
+  ],
+  "cloud": [
+    {
+      "id": "c1",
+      "minute": 6,
+      "session": "s20",
+      "action": "export",
+      "pid": 12
+    },
+    {
+      "id": "c2",
+      "minute": 7,
+      "session": "s21",
+      "action": "view",
+      "pid": 11
+    },
+    {
+      "id": "c3",
+      "minute": 11,
+      "session": "s22",
+      "action": "export",
+      "pid": 50
+    },
+    {
+      "id": "c4",
+      "minute": 12,
+      "session": "s99",
+      "action": "export",
+      "pid": 12
+    },
+    {
+      "id": "c5",
+      "minute": 17,
+      "session": "s23",
+      "action": "sync",
+      "pid": 13
+    },
+    {
+      "id": "c6",
+      "minute": 3,
+      "session": "s20",
+      "action": "view",
+      "pid": 12
+    },
+    {
+      "id": "c7",
+      "minute": 12,
+      "session": "s22",
+      "action": "view",
+      "pid": 99
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "rules": [
+    {
+      "id": "bulk",
+      "version": 1,
+      "owner": "ops",
+      "event": "export",
+      "min_rows": 100,
+      "enabled": true
+    },
+    {
+      "id": "bulk",
+      "version": 2,
+      "owner": "ops",
+      "event": "export",
+      "min_rows": 500,
+      "enabled": true
+    },
+    {
+      "id": "ghost",
+      "version": 1,
+      "owner": " ",
+      "event": "export",
+      "min_rows": 100,
+      "enabled": true
+    },
+    {
+      "id": "mist",
+      "version": 1,
+      "owner": "ops",
+      "event": "export",
+      "min_rows": true,
+      "enabled": true
+    },
+    {
+      "id": "report",
+      "version": 1,
+      "owner": "ops",
+      "event": "view",
+      "min_rows": 50,
+      "enabled": false
+    },
+    {
+      "id": "odd",
+      "version": 1,
+      "owner": "ops",
+      "event": "copy",
+      "min_rows": 20,
+      "enabled": true
+    }
+  ],
+  "events": [
+    {
+      "id": "b1",
+      "event": "export",
+      "rows": 99,
+      "confirmed": false
+    },
+    {
+      "id": "b2",
+      "event": "export",
+      "rows": 100,
+      "confirmed": false
+    },
+    {
+      "id": "b3",
+      "event": "export",
+      "rows": 120,
+      "confirmed": true
+    },
+    {
+      "id": "b4",
+      "event": "export",
+      "rows": 500,
+      "confirmed": true
+    },
+    {
+      "id": "b5",
+      "event": "export",
+      "rows": 760,
+      "confirmed": true
+    },
+    {
+      "id": "b6",
+      "event": "view",
+      "rows": 700,
+      "confirmed": false
+    },
+    {
+      "id": "b7",
+      "event": "export",
+      "rows": 320,
+      "confirmed": false
+    },
+    {
+      "id": "b8",
+      "event": "export",
+      "rows": 800,
+      "confirmed": false
+    }
+  ]
+}
