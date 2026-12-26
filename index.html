@@ -15,7 +15,6 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div id="traces" aria-hidden="true"></div>
   <a class="skip" href="#challenges">Skip to challenges</a>
   <header>
     <div class="wrap top">
@@ -25,7 +24,6 @@
         <button id="help" aria-label="How it works" title="How it works"><i data-icon="help"></i>How it works</button>
         <button id="account" aria-label="My progress" title="My progress"><i data-icon="chart"></i>My progress</button>
         <div class="appearance">
-          <button id="motion" aria-label="Pause background animation" hidden></button>
           <button id="theme" aria-label="Switch to light mode"></button>
         </div>
       </nav>
@@ -68,5 +66,60 @@
     <div class="dialog-head"><h2 id="dialog-title"></h2><button aria-label="Close" id="close"><i data-icon="close"></i></button></div>
     <div id="body"></div>
   </dialog>
+  <div id="bedtime" aria-hidden="true" hidden>
+    <svg viewBox="0 0 340 230" fill="currentColor">
+      <g id="night-sky">
+        <path d="M269 38a21 21 0 1 0 24 28 22 22 0 0 1-24-28"/>
+        <path d="M223 67q0 7 7 8-7 1-7 8-1-7-7-8 6-1 7-8M302 29q0 6 6 7-6 0-6 7-1-7-7-7 6-1 7-7M197 36l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+      </g>
+      <g id="day-sky">
+        <circle cx="81" cy="48" r="15"/>
+        <path stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M81 20v6m0 44v6M53 48h6m44 0h6M61 28l5 5m30 30 5 5M61 68l5-5m30-30 5-5"/>
+      </g>
+      <rect x="12" y="199" width="314" height="3" rx="1.5" opacity=".3"/>
+      <rect x="23" y="110" width="10" height="90" rx="4"/>
+      <rect x="229" y="142" width="10" height="58" rx="4"/>
+      <rect x="25" y="171" width="210" height="10" rx="3"/>
+      <g id="bedding">
+        <rect x="34" y="151" width="194" height="17" rx="7"/>
+        <path d="M38 145Q38 132 55 133L84 131Q99 131 99 144Q99 153 93 153H43Q38 153 38 145Z"/>
+      </g>
+      <g id="jumper">
+        <g id="leg-back"></g>
+        <g id="leg-front"></g>
+        <g id="sleeper">
+          <path id="scarf"/>
+          <g id="arm-back"></g>
+          <!-- Hood, jacket and the narrow negative space around the face. -->
+          <path d="M-15 5L-16-2-13-12Q-22-38-14-46L-20-54-15-56Q-22-66-12-80L-10-87-4-85Q10-88 18-73L15-71 14-67 18-63 14-62 12-54 6-53 8-48Q16-42 14-23L12-10 16-2 13 6Z"/>
+          <g fill="var(--bed-bg)">
+            <path d="M-4-66Q3-75 15-71L13-67 5-66 3-63 1-67Z"/>
+            <path d="M-15-56Q-8-50 6-51L0-48Q-9-49-15-56M-12-4L8-7 12-5Z"/>
+          </g>
+          <g id="arm-front"></g>
+        </g>
+      </g>
+      <defs>
+        <g id="runner-leg">
+          <path d="M-9-2Q0-9 9-3L10 9 6 29 7 36 1 42-7 39-9 11Z"/>
+          <g class="calf">
+            <path d="M-7-3L6-4 8 8 5 25 3 29 4 35-5 36-5 29-9 10Z"/>
+            <g class="shoe">
+              <path d="M-6-6L4-6Q6-2 13-1Q17 0 16 5L-6 5Z"/>
+              <path fill="var(--bed-bg)" d="M-5 2L15 1 15 2.6-5 3Z"/>
+            </g>
+          </g>
+        </g>
+        <g id="runner-arm">
+          <path d="M-6-3Q0-10 6-4L7 16 5 24-6 24-8 13Z"/>
+          <g class="forearm">
+            <path d="M-6-3L6-4 7 5 4 19-4 20-7 7Z"/>
+            <path d="M-3 18L3 18 4 25Q1 29-3 26Z"/>
+            <path fill="var(--bed-bg)" d="M-4 18L4 17 4 19-4 20Z"/>
+          </g>
+        </g>
+      </defs>
+    </svg>
+  </div>
 </body>
 </html>
