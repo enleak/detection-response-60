@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Detection &amp; Response 60 · Python practice</title>
   <link rel="icon" href="mark.svg">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script src="challenges.js" defer></script>
   <script src="telemetry.js" defer></script>
@@ -14,6 +15,7 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <div id="traces" aria-hidden="true"></div>
   <a class="skip" href="#challenges">Skip to challenges</a>
   <header>
     <div class="wrap top">
@@ -22,6 +24,10 @@
         <button id="datasets" aria-label="Datasets" title="Datasets"><i data-icon="SQL"></i>Datasets</button>
         <button id="help" aria-label="How it works" title="How it works"><i data-icon="help"></i>How it works</button>
         <button id="account" aria-label="My progress" title="My progress"><i data-icon="chart"></i>My progress</button>
+        <div class="appearance">
+          <button id="motion" aria-label="Pause background animation" hidden></button>
+          <button id="theme" aria-label="Switch to light mode"></button>
+        </div>
       </nav>
     </div>
   </header>
