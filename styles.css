@@ -67,11 +67,13 @@ input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;margin:0}
 .open svg{height:12px;width:12px;color:var(--accent);fill:currentColor}
 .check{position:relative;width:39px;height:32px;display:grid;place-items:center;font:12px var(--mono);color:var(--muted);cursor:pointer}
 .check input{position:absolute;opacity:0;cursor:pointer;width:18px;height:18px}
-.check:is(:hover,:focus-within) input{opacity:1}
-.check:is(:hover,:focus-within) span{opacity:0}
-.item:has([aria-current]) .check,.started .check,.completed .check{color:var(--accent)}
+.check:is(:hover,:focus-within) input:not(:checked){opacity:1}
+.check:is(:hover,:focus-within) input:not(:checked)+span{opacity:0}
+.check:hover input:checked+span,.check input:checked:focus-visible+span{outline:1px solid var(--accent);outline-offset:3px;border-radius:2px}
+.item:has([aria-current]) .check,.started .check{color:var(--accent)}
 .started .check span{border-bottom:1px solid}
-.completed .check{font-size:15px}
+.completed .name{text-decoration:line-through 1px}
+.completed:not(:has([aria-current])) .open:not(:hover){color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:15px 19px 13px}
 footer button{font-size:13px;font-weight:550}
 footer small{font-size:12px}

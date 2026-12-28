@@ -166,7 +166,7 @@ function highlight(scroll=false) {
 function row(t){
   const checked=done(t),r=record(t);
   return `<div class="item ${checked?'completed':''} ${r.status==='In progress'?'started':''}">
-    <label class="check" title="${checked?'Mark incomplete':'Mark complete'}"><input type="checkbox" data-check="${t.id}" aria-label="${safe(t.title)} completed" ${checked?'checked':''}><span>${checked?'✓':number(t.id)}</span></label>
+    <label class="check" title="${checked?'Mark incomplete':'Mark complete'}"><input type="checkbox" data-check="${t.id}" aria-label="${safe(t.title)} completed" ${checked?'checked':''}><span>${number(t.id)}</span></label>
     <button class="open" data-open="${t.id}" aria-label="${number(t.id)} ${safe(t.title)} · ${safe(r.status)}">
       <span class="name">${safe(t.title)}</span>${r.review?icon('flag'):''}<small>${t.minutes}m</small>
     </button></div>`;
@@ -273,12 +273,10 @@ function details(t,initial=false){
     <div class="journal">
       <label class="between">Progress<select aria-label="Progress" id="stage">${statuses.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></label>
       <label>Notes and hints<textarea id="notes" maxlength="10000" placeholder="What did you need help with? What would you change next time?">${safe(r.notes)}</textarea></label>
-      <small id="autosave">${$('notice').hidden?'Changes save in this browser.':'Changes are temporary.'}</small>
     </div>`;
   datasets.attach(t);
-  $('stage').onchange=e=>{update(t,{status:e.target.value,last:undefined,before:undefined});autosave()};
-  $('notes').oninput=e=>{update(t,{notes:e.target.value},false);autosave()};
-  function autosave(){$('autosave').textContent=$('notice').hidden?'Saved in this browser.':'Temporary. Export before closing this page.'}
+  $('stage').onchange=e=>update(t,{status:e.target.value,last:undefined,before:undefined});
+  $('notes').oninput=e=>update(t,{notes:e.target.value},false);
   $('reader').scrollTop=0;
   highlight(true);
   if(!initial&&narrow.matches)$('page-title').focus({preventScroll:true});
@@ -290,7 +288,7 @@ $('return').onclick=()=>browse(false);
 $('rows').addEventListener('change',e=>{
   const t=find(e.target.dataset.check);
   if(!t)return;
-  // Preserve prior credit when a checkmark is restored.
+  // Restore the previous completion level when toggling an exercise back on.
   const prev=record(t);
   if(e.target.checked)update(t,{status:prev.last||'Completed',before:prev.status});
   else update(t,{status:prev.before||'Not started',last:prev.status});
