@@ -139,8 +139,12 @@ summary{cursor:pointer}
 .extra b{color:var(--accent);font-weight:550}
 .journal{border-top:1px solid var(--line);padding-top:22px;margin-top:32px;font-size:15px}
 .journal label{font-weight:550;margin-bottom:14px}
+.journal .between{justify-content:flex-start;gap:16px;margin-bottom:18px}
 select,textarea,input[type=number]{width:100%;border-radius:4px;border:1px solid var(--line);padding:8px 10px;background:var(--field);font-size:14px;font-weight:400}
-#stage{max-width:225px}
+#stage{width:auto;max-width:100%;padding:7px 10px;min-height:36px}
+@supports (field-sizing:content){
+ #stage{field-sizing:content;min-width:140px;padding-right:8px}
+}
 textarea{display:block;margin-top:7px;resize:vertical;min-height:98px}
 dialog{background:var(--paper);color:var(--ink);padding:0;width:min(660px,94vw);max-height:90dvh;border:1px solid var(--line);border-radius:7px}
 dialog::backdrop{background:#16141077}
@@ -195,7 +199,10 @@ dialog::backdrop{background:#16141077}
  .references{display:block}.references>div+div{margin-top:19px}
  .references a{display:inline-block;margin-right:12px}
  h1{font-size:clamp(37px,8.6vw,48px)}
- #stage{max-width:65%}
+}
+@media(max-width:540px){
+ .journal .between{flex-direction:column;align-items:stretch;gap:7px}
+ #stage{font-size:16px;width:100%;min-height:44px}
 }
 @media(max-width:530px){
  .generator-grid{grid-template-columns:1fr}
@@ -247,7 +254,6 @@ dialog::backdrop{background:#16141077}
   .chapter span+span{border:0;padding-left:0}
   .chapter{gap:4px 10px}
   .time{font-size:12px}
-  #stage{font-size:14px}
 }
 @media(max-height:470px){
   :root{--top:45px}
