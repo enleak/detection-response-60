@@ -30,7 +30,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
       }
     ],
-    "followup": "Add a new user twice. What changes in the report?"
+    "followup": "Add a new user twice. What changes in the report?",
+    "tasks": [
+      "Read the names in logins.txt. Treat each nonempty line as one login attempt.",
+      "Print one line per username showing how many attempts that user made.",
+      "Print a final total for all attempts, including repeats."
+    ]
   },
   {
     "id": 2,
@@ -66,7 +71,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/controlflow.html#for-statements"
       }
     ],
-    "followup": "Return the successful records separately as well."
+    "followup": "Return the successful records separately as well.",
+    "tasks": [
+      "Load auth.json and examine the success field on every attempt.",
+      "Return the complete records for failed attempts in their original order.",
+      "Print how many failed records you returned."
+    ]
   },
   {
     "id": 3,
@@ -100,7 +110,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
       }
     ],
-    "followup": "Explain how extra memory changes as the number of unique IDs grows."
+    "followup": "Explain how extra memory changes as the number of unique IDs grows.",
+    "tasks": [
+      "Read the events in file order and identify replays by event ID.",
+      "Return the first full record for each ID, preserving the order in which IDs appeared.",
+      "Print the number of records you removed."
+    ]
   },
   {
     "id": 4,
@@ -117,7 +132,7 @@ window.CHALLENGES = [
     ],
     "dataset": "data/auth.json",
     "scenario": "A shared address can indicate a common gateway. Find the addresses used by multiple accounts.",
-    "input": "All login attempts, including successful ones.",
+    "input": "A JSON array of login attempts. Each record has id, user, ip and success.",
     "expected": "List IPs with at least two distinct users. Include the sorted user list for each qualifying address.",
     "constraints": "Report each IP once in alphabetical order. Repeated attempts by one user count as one user.",
     "checks": [
@@ -134,7 +149,15 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
       }
     ],
-    "followup": "Change the threshold without rewriting the report."
+    "followup": "Change the threshold without rewriting the report.",
+    "tasks": [
+      "Load auth.json in Python. Read the ip and user fields from every login attempt, successful or failed.",
+      "For each IP, identify the distinct usernames that used it. Count a username only once per IP.",
+      "Keep only IPs used by at least two different usernames.",
+      "Print one line per qualifying IP. Sort the IPs alphabetically and sort the usernames on each line."
+    ],
+    "tasksIncludeRules": true,
+    "example": "192.0.2.80  →  alex, sam\n203.0.113.9  →  alex, jo, ren"
   },
   {
     "id": 5,
@@ -168,7 +191,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
       }
     ],
-    "followup": "Explain the costs of counting and ordering separately."
+    "followup": "Explain the costs of counting and ordering separately.",
+    "tasks": [
+      "Read auth.json and choose a positive limit. Start with two.",
+      "Count failed attempts for each username and rank users by failure count, highest first.",
+      "Return up to the requested number of names with their counts."
+    ]
   },
   {
     "id": 6,
@@ -203,7 +231,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
       }
     ],
-    "followup": "How would you choose between them for one query versus 10,000 queries?"
+    "followup": "How would you choose between them for one query versus 10,000 queries?",
+    "tasks": [
+      "Choose a sequence of IP queries that includes a repeated IP and an absent IP.",
+      "Write two versions of the lookup. For each query, return a sorted list of distinct users or an empty list if nobody matches.",
+      "Run both versions on the same queries. Compare the answers, raw events inspected and extra memory needed."
+    ]
   },
   {
     "id": 7,
@@ -239,7 +272,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/stdtypes.html#str.strip"
       }
     ],
-    "followup": "Label each rejected row with every applicable reason."
+    "followup": "Label each rejected row with every applicable reason.",
+    "tasks": [
+      "Read events.csv, treating the first row as the header.",
+      "Check each data row for exactly four populated fields. Record the position of every rejected row, starting at 1.",
+      "Print the valid count, rejected count and rejected row numbers."
+    ]
   },
   {
     "id": 8,
@@ -274,7 +312,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/json.html#json.loads"
       }
     ],
-    "followup": "Export a separate rejection report with one entry per bad row."
+    "followup": "Export a separate rejection report with one entry per bad row.",
+    "tasks": [
+      "Apply the validation rules from 07 to events.csv.",
+      "Trim all four fields of each accepted row and convert the action to lowercase.",
+      "Save those records as a JSON array in a new file, preserving the original keys and row order."
+    ]
   },
   {
     "id": 9,
@@ -308,7 +351,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
       }
     ],
-    "followup": "Decide and document how blank lines should be treated."
+    "followup": "Decide and document how blank lines should be treated.",
+    "tasks": [
+      "Read raw.jsonl one physical line at a time, starting at line 1.",
+      "Keep each valid JSON object in input order. Continue reading after a bad line.",
+      "Return the objects and a rejection report with each line number and reason, invalid_json or not_object."
+    ]
   },
   {
     "id": 10,
@@ -343,7 +391,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
       }
     ],
-    "followup": "Support a second collector that stores the username under actor.handle."
+    "followup": "Support a second collector that stores the username under actor.handle.",
+    "tasks": [
+      "Take the recovered objects from 09. Check id, actor.name and count against the rules below.",
+      "Return accepted records with just three top-level fields, id, user and count. Use the actor’s name for user.",
+      "For each rejected object, report its ID and every field that failed validation."
+    ]
   },
   {
     "id": 11,
@@ -378,7 +431,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/csv.html#csv.DictReader"
       }
     ],
-    "followup": "Compare the results after changing only the order of the CSV columns."
+    "followup": "Compare the results after changing only the order of the CSV columns.",
+    "tasks": [
+      "Prepare the accepted, normalized rows from 08. Write them to a new CSV and read it back.",
+      "Compare each reloaded row with the corresponding original normalized row, including all four fields.",
+      "Print the number of mismatched records. Repeat with one edited value and then a missing final row."
+    ]
   },
   {
     "id": 12,
@@ -412,7 +470,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/howto/sorting.html#key-functions"
       }
     ],
-    "followup": "What should happen if an event arrives without an offset?"
+    "followup": "What should happen if an event arrives without an offset?",
+    "tasks": [
+      "Read each event’s id and time from timeline.csv.",
+      "Convert the timestamps to UTC and put the events in chronological order.",
+      "Print each event ID alongside its UTC timestamp."
+    ]
   },
   {
     "id": 13,
@@ -446,7 +509,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
       }
     ],
-    "followup": "Change to ten-minute buckets. Which intervals merge?"
+    "followup": "Change to ten-minute buckets. Which intervals merge?",
+    "tasks": [
+      "Use the UTC timeline from 12. Include failed attempts only.",
+      "Count failures for each user in each fixed five-minute interval.",
+      "Print one row per nonempty interval and user with the user, UTC interval start and failure count."
+    ]
   },
   {
     "id": 14,
@@ -481,7 +549,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/collections.html#collections.deque"
       }
     ],
-    "followup": "Compare the work required by a full rescan and a rolling history as the stream grows."
+    "followup": "Compare the work required by a full rescan and a rolling history as the stream grows.",
+    "tasks": [
+      "Process login attempts in chronological order.",
+      "For each failure, determine how many failures that user had in the preceding five minutes, including this attempt.",
+      "Whenever the count is at least three, print the triggering event ID, username and count."
+    ]
   },
   {
     "id": 15,
@@ -516,7 +589,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/unittest.html#basic-example"
       }
     ],
-    "followup": "Compare this policy with suppressing all alerts for ten minutes after a trigger."
+    "followup": "Compare this policy with suppressing all alerts for ten minutes after a trigger.",
+    "tasks": [
+      "Replay the same timeline and five-minute window as 14.",
+      "Identify when each account crosses from fewer than three failures to three. Suppress further alerts while the count stays at or above three.",
+      "Report the first triggering ID for each separate burst per user."
+    ]
   },
   {
     "id": 16,
@@ -550,7 +628,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/datetime.html#aware-and-naive-objects"
       }
     ],
-    "followup": "Add equal timestamps and verify the original row order breaks ties."
+    "followup": "Add equal timestamps and verify the original row order breaks ties.",
+    "tasks": [
+      "Prepare small test cases for the detector from 14 covering every case listed below.",
+      "Write down the exact trigger IDs you expect for each input before running it.",
+      "Turn each prediction into an automated test and run the suite locally."
+    ]
   },
   {
     "id": 17,
@@ -585,7 +668,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
       }
     ],
-    "followup": "Add IPv6 support and deduplicate equivalent spellings."
+    "followup": "Add IPv6 support and deduplicate equivalent spellings.",
+    "tasks": [
+      "Read the ips array in lookups.json without using the simulated replies.",
+      "Identify valid IPv4 addresses and separate the rejected inputs.",
+      "Return the valid addresses once each in first-seen order and a separate list of rejections."
+    ]
   },
   {
     "id": 18,
@@ -621,7 +709,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
       }
     ],
-    "followup": "Add a response with a Boolean score. Which outcome should it receive?"
+    "followup": "Add a response with a Boolean score. Which outcome should it receive?",
+    "tasks": [
+      "Take the first simulated reply for each distinct valid IP from 17.",
+      "Classify each reply as timeout, http_error, invalid_json, invalid_shape or ok.",
+      "Print the IP and outcome for each reply. Include region and score on successful rows."
+    ]
   },
   {
     "id": 19,
@@ -656,7 +749,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/unittest.mock.html#unittest.mock.Mock.side_effect"
       }
     ],
-    "followup": "Describe when an old cached response should expire."
+    "followup": "Describe when an old cached response should expire.",
+    "tasks": [
+      "Process the original IP list in order, including invalid and repeated entries.",
+      "Simulate each lookup using the replies in sequence and the retry rules below. Count each simulated call.",
+      "Report one final outcome per input in original order and print the total call count."
+    ]
   },
   {
     "id": 20,
@@ -691,7 +789,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/os.html#os.getenv"
       }
     ],
-    "followup": "Test a source value containing an ampersand."
+    "followup": "Test a source value containing an ampersand.",
+    "tasks": [
+      "Read the query and start cursor from pages.json. Use only a dummy local token.",
+      "Build an encoded /events path including the query parameters and cursor.",
+      "Print the path and a redacted Authorization header. Repeat without the placeholder to verify the error."
+    ]
   },
   {
     "id": 21,
@@ -726,7 +829,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/unittest.html#basic-example"
       }
     ],
-    "followup": "Allow an operator to set a page budget and label a truncated result."
+    "followup": "Allow an operator to set a page budget and label a truncated result.",
+    "tasks": [
+      "Start at the supplied cursor and visit the local pages in sequence.",
+      "Collect each alert ID once in first-seen order and count pages visited.",
+      "Return the IDs, page count and stopping reason, complete, missing_page or cycle."
+    ]
   },
   {
     "id": 22,
@@ -760,7 +868,12 @@ window.CHALLENGES = [
         "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
       }
     ],
-    "followup": "Explain why a populated score field can still be unusable."
+    "followup": "Explain why a populated score field can still be unusable.",
+    "tasks": [
+      "Load the findings array into a pandas DataFrame without cleaning it.",
+      "Print its row and column counts, each column’s type and its null count.",
+      "List the source row numbers where host is an empty or whitespace-only string."
+    ]
   },
   {
     "id": 23,
@@ -795,7 +908,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/stdtypes.html#str.strip"
       }
     ],
-    "followup": "Add two defects to one row and preserve both reasons."
+    "followup": "Add two defects to one row and preserve both reasons.",
+    "tasks": [
+      "Validate host, score and issues for each finding from 22.",
+      "Create a clean pandas table of accepted findings with normalized hosts and numeric scores.",
+      "Create a second table listing the source row number and reasons for each rejection."
+    ]
   },
   {
     "id": 24,
@@ -830,7 +948,12 @@ window.CHALLENGES = [
         "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html"
       }
     ],
-    "followup": "Compare three totals for source rows, host and issue pairs, and distinct issues."
+    "followup": "Compare three totals for source rows, host and issue pairs, and distinct issues.",
+    "tasks": [
+      "Start with the cleaned findings from 23. Identify each host and issue combination.",
+      "Produce one row per distinct pair showing its highest observed score.",
+      "Print the number of different issue IDs across all hosts combined."
+    ]
   },
   {
     "id": 25,
@@ -865,7 +988,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/unittest.html#basic-example"
       }
     ],
-    "followup": "Summarize watched pairs by team, including unassigned."
+    "followup": "Summarize watched pairs by team, including unassigned.",
+    "tasks": [
+      "Check inventory for duplicate hosts before using the exposure table from 24.",
+      "Add the owning team and a Boolean watch-list flag to every exposure pair.",
+      "Report how many watched pairs have no assigned owner."
+    ]
   },
   {
     "id": 26,
@@ -900,7 +1028,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/csv.html#csv.DictWriter"
       }
     ],
-    "followup": "Change the high threshold to 9 and explain which rankings move."
+    "followup": "Change the high threshold to 9 and explain which rankings move.",
+    "tasks": [
+      "For each host from 24, calculate its distinct issue count, high issue count and maximum score.",
+      "Rank the hosts using the rules below and save a CSV with host, issue_count, high_count and max_score.",
+      "Print the top-ranked host."
+    ]
   },
   {
     "id": 27,
@@ -935,7 +1068,12 @@ window.CHALLENGES = [
         "url": "https://www.sqlite.org/lang_select.html"
       }
     ],
-    "followup": "Make a second run reproducible against a fresh database."
+    "followup": "Make a second run reproducible against a fresh database.",
+    "tasks": [
+      "Create the in-memory audit table with the specified columns and import audit.csv.",
+      "Print how many rows were inserted.",
+      "Query the table for failed events and print their IDs in chronological order."
+    ]
   },
   {
     "id": 28,
@@ -970,7 +1108,12 @@ window.CHALLENGES = [
         "url": "https://www.sqlite.org/lang_select.html"
       }
     ],
-    "followup": "Apply a minimum of two attempts before ranking users."
+    "followup": "Apply a minimum of two attempts before ranking users.",
+    "tasks": [
+      "Use SQL to count total attempts and failures for every user in audit.",
+      "Calculate each user’s failure percentage in SQL.",
+      "Return one row per user with username, attempts, failures and percentage rounded to one decimal place."
+    ]
   },
   {
     "id": 29,
@@ -1004,7 +1147,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
       }
     ],
-    "followup": "Count distinct shared devices per user pair."
+    "followup": "Count distinct shared devices per user pair.",
+    "tasks": [
+      "Identify devices used by more than one account in audit.",
+      "Use SQL to find all distinct pairs of users for each shared device.",
+      "Return one row per device and pair with the device, first username and second username."
+    ]
   },
   {
     "id": 30,
@@ -1039,7 +1187,12 @@ window.CHALLENGES = [
         "url": "https://www.sqlite.org/windowfunctions.html"
       }
     ],
-    "followup": "Restrict matches to the original device and compare unmatched counts."
+    "followup": "Restrict matches to the original device and compare unmatched counts.",
+    "tasks": [
+      "Start with every failed event in audit.",
+      "Use SQL to find the first strictly later success for the same account, even on another device.",
+      "Return each failure ID, matching success ID and minutes elapsed. Show nulls when no success matches."
+    ]
   },
   {
     "id": 31,
@@ -1075,7 +1228,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
       }
     ],
-    "followup": "Add a read-only history of accepted changes for each queue."
+    "followup": "Add a read-only history of accepted changes for each queue.",
+    "tasks": [
+      "Build a queue class that handles open and close actions for case IDs.",
+      "Replay cases.json in order, keeping each queue independent.",
+      "Display the sorted active case IDs for each queue and the number of rejected actions."
+    ]
   },
   {
     "id": 32,
@@ -1110,7 +1268,12 @@ window.CHALLENGES = [
         "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
       }
     ],
-    "followup": "Describe the smallest sequence that exposes cross-queue contamination."
+    "followup": "Describe the smallest sequence that exposes cross-queue contamination.",
+    "tasks": [
+      "Create a test module for 31 covering independent queues, duplicate opens, missing closes and reopening.",
+      "Run the tests in a scratch Git repository and commit the passing baseline.",
+      "Temporarily make the queues share state. Identify the failing test, inspect the diff, undo your edit and verify the suite passes."
+    ]
   },
   {
     "id": 33,
@@ -1145,7 +1308,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
       }
     ],
-    "followup": "Add an optional output file and test an unwritable destination."
+    "followup": "Add an optional output file and test an unwritable destination.",
+    "tasks": [
+      "Make a terminal command that accepts a file path and an optional queue name.",
+      "Run it with and without a queue filter. Print the active IDs and rejection count for the selected queues.",
+      "Test each error below. Write the diagnostic to stderr, return a nonzero exit code and suppress partial output."
+    ]
   },
   {
     "id": 34,
@@ -1180,7 +1348,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/json.html#json.dumps"
       }
     ],
-    "followup": "How would you handle a second format that permits quoted spaces in values?"
+    "followup": "How would you handle a second format that permits quoted spaces in values?",
+    "tasks": [
+      "Read collector.txt and distinguish auth messages from other message types.",
+      "Validate each auth message and write one JSON object per accepted line with time, user, result and ip.",
+      "Report the rejected auth line numbers and the number of non-auth messages skipped."
+    ]
   },
   {
     "id": 35,
@@ -1215,7 +1388,12 @@ window.CHALLENGES = [
         "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
       }
     ],
-    "followup": "How would you distinguish an ingestion delay from a persistent outage using a second export?"
+    "followup": "How would you distinguish an ingestion delay from a persistent outage using a second export?",
+    "tasks": [
+      "Build a pandas table with one row for each expected source and minute, including absent observations.",
+      "Calculate the percentage of events missing a user wherever it is defined.",
+      "Show all 12 rows with their percentage and one label each, missing, quiet, degraded or healthy."
+    ]
   },
   {
     "id": 36,
@@ -1250,7 +1428,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/functions.html#type"
       }
     ],
-    "followup": "Add one valid event for the zero-hit rule. Which review result should change?"
+    "followup": "Add one valid event for the zero-hit rule. Which review result should change?",
+    "tasks": [
+      "Validate each rule against the supplied schema.",
+      "Evaluate every valid rule against the sample events and collect matching event IDs.",
+      "Report invalid_field, invalid_value, valid_no_hits or valid_hits per rule. Include the ID list for valid rules."
+    ]
   },
   {
     "id": 37,
@@ -1285,7 +1468,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/string.html#format-examples"
       }
     ],
-    "followup": "How would your recommendation change if a missed incident cost ten times as much as a false alarm?"
+    "followup": "How would your recommendation change if a missed incident cost ten times as much as a false alarm?",
+    "tasks": [
+      "Record the events alerted by C and D separately, then compare each set with the incident labels.",
+      "For each rule report true positives, false positives, false negatives, precision and recall.",
+      "List the incident IDs that D misses relative to C and recommend whether to ship D."
+    ]
   },
   {
     "id": 38,
@@ -1322,7 +1510,12 @@ window.CHALLENGES = [
         "url": "https://git-scm.com/docs/git-diff"
       }
     ],
-    "followup": "What would have to change in the written policy before the candidate could pass?"
+    "followup": "What would have to change in the written policy before the candidate could pass?",
+    "tasks": [
+      "Write a local test for each policy example, including a grant, approved grant, revocation and reader grant.",
+      "Run the same suite against C and D. Record which samples fail and the exit status for each run.",
+      "Show a short Git diff documenting the passing baseline, failing candidate and release decision."
+    ]
   },
   {
     "id": 39,
@@ -1358,7 +1551,12 @@ window.CHALLENGES = [
         "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html"
       }
     ],
-    "followup": "How would you change the report if two session starts shared an ID?"
+    "followup": "How would you change the report if two session starts shared an ID?",
+    "tasks": [
+      "Locate the alerted session and assemble its start, application activity and permission changes through review time in pandas.",
+      "Show the ordered timeline and list orphan activity IDs separately.",
+      "Write a handoff of at most 100 words citing evidence IDs, what remains uncertain and one next check."
+    ]
   },
   {
     "id": 40,
@@ -1395,7 +1593,12 @@ window.CHALLENGES = [
         "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.explode.html"
       }
     ],
-    "followup": "Repeat with a critical threshold of 8 and describe how priorities change."
+    "followup": "Repeat with a critical threshold of 8 and describe how priorities change.",
+    "tasks": [
+      "Validate the findings in pandas and identify rejected source rows.",
+      "For each host count distinct issues and critical issues. Export the ranked results as a three-column CSV with host and both counts.",
+      "Print the global count of unique issue IDs and the rejected row numbers."
+    ]
   },
   {
     "id": 41,
@@ -1432,7 +1635,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/collections.html#collections.deque"
       }
     ],
-    "followup": "Adapt the exercise to a sorted event stream too large to store in memory."
+    "followup": "Adapt the exercise to a sorted event stream too large to store in memory.",
+    "tasks": [
+      "Order the shift events and find each user’s first failure that reaches four failures within a rolling three-minute window.",
+      "Repeat the comparison using fixed three-minute UTC intervals.",
+      "Print each user’s earliest triggering ID and time under each method, explicitly identifying users with no trigger."
+    ]
   },
   {
     "id": 42,
@@ -1469,7 +1677,12 @@ window.CHALLENGES = [
         "url": "https://requests.readthedocs.io/en/latest/user/quickstart/#errors-and-exceptions"
       }
     ],
-    "followup": "Add a simulated rate limit and design a bounded waiting policy."
+    "followup": "Add a simulated rate limit and design a bounded waiting policy.",
+    "tasks": [
+      "Process the IPs in input order using only the supplied simulated replies.",
+      "Classify invalid input, timeouts, HTTP errors, broken JSON, invalid fields and successes separately.",
+      "Print one aligned row per input with IP, region, score and outcome. Add total calls and successful results."
+    ]
   },
   {
     "id": 43,
@@ -1504,7 +1717,12 @@ window.CHALLENGES = [
         "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/08_combine_dataframes.html"
       }
     ],
-    "followup": "How would you handle reused session IDs across two tenants?"
+    "followup": "How would you handle reused session IDs across two tenants?",
+    "tasks": [
+      "Check that every identity session ID is unique before matching records.",
+      "Match each cloud action to its sign-in in pandas and measure the elapsed minutes.",
+      "Return one row per cloud event with event ID, user, device, elapsed minutes and an unmatched flag."
+    ]
   },
   {
     "id": 44,
@@ -1540,7 +1758,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
       }
     ],
-    "followup": "Compare the cost of looking up one chain with the cost of looking up every chain."
+    "followup": "Compare the cost of looking up one chain with the cost of looking up every chain.",
+    "tasks": [
+      "Accept a device and PID. First examine PID 12 on d2.",
+      "Trace the selected process to its root on that device and identify missing or repeated parents.",
+      "Return the event IDs from root to selected process and a status of complete, missing or cycle."
+    ]
   },
   {
     "id": 45,
@@ -1576,7 +1799,12 @@ window.CHALLENGES = [
         "url": "https://pandas.pydata.org/docs/reference/api/pandas.merge.html"
       }
     ],
-    "followup": "What extra field would you need on a device that regularly reuses PIDs?"
+    "followup": "What extra field would you need on a device that regularly reuses PIDs?",
+    "tasks": [
+      "For each cloud action, check whether its session exists and which device it belongs to.",
+      "Check the referenced process on that device and compare its start minute with the action minute.",
+      "Report no_session, no_process, too_early or linked for each cloud ID in input order. Include the endpoint event ID only for linked actions."
+    ]
   },
   {
     "id": 46,
@@ -1611,7 +1839,12 @@ window.CHALLENGES = [
         "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html"
       }
     ],
-    "followup": "What would change if you measured daily totals instead of job sizes?"
+    "followup": "What would change if you measured daily totals instead of job sizes?",
+    "tasks": [
+      "Select manual exports on days 1 through 3 in pandas.",
+      "For each user measure job count, median rows per job and number of distinct devices.",
+      "Display one row per user with all three measures. Mark fewer than three jobs as insufficient history."
+    ]
   },
   {
     "id": 47,
@@ -1647,7 +1880,12 @@ window.CHALLENGES = [
         "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html"
       }
     ],
-    "followup": "Change the threshold to inclusive and explain which additional case appears."
+    "followup": "Change the threshold to inclusive and explain which additional case appears.",
+    "tasks": [
+      "Use each user’s historical median, job count and previously seen devices from days 1 through 3.",
+      "Evaluate each manual export on day 4 against the review policy below.",
+      "Report its event ID and review, insufficient_history or normal. Show observed rows and historical median for review cases."
+    ]
   },
   {
     "id": 48,
@@ -1683,7 +1921,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/sqlite3.html#tutorial"
       }
     ],
-    "followup": "Which field names, null rules and time boundaries would you need to check before using the query in a SIEM?"
+    "followup": "Which field names, null rules and time boundaries would you need to check before using the query in a SIEM?",
+    "tasks": [
+      "Load the jobs and baseline into SQLite. Reproduce the review policy from 47 in a read-only SQL query.",
+      "Return one status per manual day 4 job, including jobs with no historical baseline.",
+      "Compare the SQL and Python results by event ID. List missing, extra and conflicting results separately."
+    ]
   },
   {
     "id": 49,
@@ -1718,7 +1961,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/sys.html#sys.exit"
       }
     ],
-    "followup": "How would you report errors if the file itself cannot be decoded?"
+    "followup": "How would you report errors if the file itself cannot be decoded?",
+    "tasks": [
+      "Check every release for invalid fields, unsupported events and repeated release keys.",
+      "Print each invalid release with all its failed fields.",
+      "Make the command exit nonzero when any release fails and verify it passes on a corrected copy."
+    ]
   },
   {
     "id": 50,
@@ -1754,7 +2002,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/unittest.html#command-line-interface"
       }
     ],
-    "followup": "Would you recommend shipping the change if the team could review two extra alerts a day?"
+    "followup": "Would you recommend shipping the change if the team could review two extra alerts a day?",
+    "tasks": [
+      "Evaluate the two bulk versions independently against the same events.",
+      "Print alert IDs gained, lost and unchanged when moving from version 1 to version 2.",
+      "Use the investigation labels to divide lost alerts into confirmed and benign IDs."
+    ]
   },
   {
     "id": 51,
@@ -1790,7 +2043,12 @@ window.CHALLENGES = [
         "url": "https://git-scm.com/docs/git-diff"
       }
     ],
-    "followup": "How could the test suite mislead a reviewer if a label was wrong?"
+    "followup": "How could the test suite mislead a reviewer if a label was wrong?",
+    "tasks": [
+      "Build one offline command that validates the candidate and compares confirmed coverage with version 1.",
+      "Print the candidate version and lost confirmed IDs. Return exit code 0 for pass, 1 for regression or 2 for invalid input.",
+      "Exercise all three outcomes in a scratch repository. Include a short review note and the Git diff."
+    ]
   },
   {
     "id": 52,
@@ -1825,7 +2083,12 @@ window.CHALLENGES = [
         "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
       }
     ],
-    "followup": "Explain how excluding unfinished incidents can make a difficult week look good."
+    "followup": "Explain how excluding unfinished incidents can make a difficult week look good.",
+    "tasks": [
+      "Check the order of known milestones for each case and list invalid case IDs.",
+      "For valid cases measure start to detection and detection to containment separately.",
+      "Report mean minutes, sample size and unfinished count for each measure by priority."
+    ]
   },
   {
     "id": 53,
@@ -1861,7 +2124,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
       }
     ],
-    "followup": "Which gap would recovering the endpoint feed close, and which ones would remain?"
+    "followup": "Which gap would recovering the endpoint feed close, and which ones would remain?",
+    "tasks": [
+      "Check each rule’s latest test result and the health of every required source.",
+      "List blocking reasons for each unusable rule and label each distinct technique covered or gap.",
+      "Report the number of covered techniques, total distinct techniques and resulting coverage fraction."
+    ]
   },
   {
     "id": 54,
@@ -1897,7 +2165,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
       }
     ],
-    "followup": "What evidence would change your assessment of the session on the other device?"
+    "followup": "What evidence would change your assessment of the session on the other device?",
+    "tasks": [
+      "Locate the alert and identify its session using evidence through minute 18.",
+      "List the session’s evidence IDs chronologically, including the alert. Separately list other sessions sharing its user or device.",
+      "Cite evidence for each conclusion and state what the records cannot establish."
+    ]
   },
   {
     "id": 55,
@@ -1932,7 +2205,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/howto/sorting.html#key-functions"
       }
     ],
-    "followup": "How should a duplicate request behave if approval has already expired?"
+    "followup": "How should a duplicate request behave if approval has already expired?",
+    "tasks": [
+      "Evaluate the requested session hold separately at minutes 20 and 22.",
+      "Write a dry-run record for each cutoff with action, target, approval status, affected sessions, evidence IDs, rollback and a verification step.",
+      "Compare the additional sessions an account-wide or device-wide action would affect."
+    ]
   },
   {
     "id": 56,
@@ -1968,7 +2246,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/unittest.html#command-line-interface"
       }
     ],
-    "followup": "Which part of the review would you amend if the recorded hold had no matching access check?"
+    "followup": "Which part of the review would you amend if the recorded hold had no matching access check?",
+    "tasks": [
+      "Build a chronological timeline through the review cutoff and cite the evidence IDs.",
+      "Report minutes from export to detection and from alert to hold.",
+      "Write up to 150 words covering impact, unknowns, recovery evidence and one follow-up with an owner and a regression test."
+    ]
   },
   {
     "id": 57,
@@ -2003,7 +2286,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/functions.html#isinstance"
       }
     ],
-    "followup": "How would you flag a statement with two citations that disagree?"
+    "followup": "How would you flag a statement with two citations that disagree?",
+    "tasks": [
+      "Compare each claim only with the fact it cites. Use Python to verify citation IDs.",
+      "Report each claim ID, citation, brief reason and one label, supported, contradicted, unrelated or missing_citation.",
+      "Use Python to assemble a revised summary containing only supported claims."
+    ]
   },
   {
     "id": 58,
@@ -2039,7 +2327,12 @@ window.CHALLENGES = [
         "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html"
       }
     ],
-    "followup": "What is still missing from this sample before you could justify rolling out the stricter policy?"
+    "followup": "What is still missing from this sample before you could justify rolling out the stricter policy?",
+    "tasks": [
+      "Record which cases the original policy decides automatically and which it defers. Repeat while also deferring routine predictions.",
+      "Compare each policy’s automatic decisions with the human labels by case ID.",
+      "Report automatic coverage, wrong automatic decisions, urgent IDs marked routine and total review minutes for both policies."
+    ]
   },
   {
     "id": 59,
@@ -2075,7 +2368,12 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
       }
     ],
-    "followup": "How should the planner handle a repeated ID with a different target?"
+    "followup": "How should the planner handle a repeated ID with a different target?",
+    "tasks": [
+      "Read the deliveries in file order and examine the request ID, target, action and approval evidence.",
+      "Classify every delivery as duplicate, rejected, awaiting_approval or ready under the rules below.",
+      "Produce one dry-run row per delivery with case, request ID, classification and reason."
+    ]
   },
   {
     "id": 60,
@@ -2113,6 +2411,11 @@ window.CHALLENGES = [
         "url": "https://docs.python.org/3/library/unittest.html#command-line-interface"
       }
     ],
-    "followup": "What can go wrong if the worker stops between a successful response and saving its ledger? Propose a test for that interval."
+    "followup": "What can go wrong if the worker stops between a successful response and saving its ledger? Propose a test for that interval.",
+    "tasks": [
+      "Start a local success ledger from prior_success. Simulate two runs of the ready requests from 59, keeping the ledger between runs.",
+      "Write an audit file showing attempted IDs, status codes and final dispositions. Save successful IDs to the ledger.",
+      "For each run report new successes, skipped successes, permanent errors and exhausted retries."
+    ]
   }
 ];

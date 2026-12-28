@@ -19,7 +19,7 @@ const datasets = (() => {
       else localStorage.removeItem(seedKey(file));
     } catch { /* Current page still works when browser storage is unavailable. */ }
   }
-  let dispose = () => {};
+  let dispose = () => {}, releaseReader = () => {};
   function clear() {
     dispose();
     dispose = () => {};
@@ -52,7 +52,7 @@ const datasets = (() => {
       if (currentUrl) URL.revokeObjectURL(currentUrl);
       currentUrl='';
     }
-    dispose=release;
+    releaseReader(); releaseReader=release;
     const variant = $('variant-file'), fresh = $('fresh'), restore = $('restore-data');
     const seed = $('variant-seed'), form = $('variant-form'), note = $('data-note');
     const peek = wrap.querySelector('.variant-preview');
@@ -91,7 +91,7 @@ const datasets = (() => {
           if (!response.ok) throw Error('Could not read input');
           sourceText=await response.text();
         }
-        if (!wrap.isConnected || !$('panel').open) return;
+        if (!wrap.isConnected) return;
         present(n,window.makeVariant(file,n,sourceText));
         setSeed(file,n);
         if (form.parentElement.open) {
@@ -239,5 +239,9 @@ const datasets = (() => {
     };
     schedule();
   }
-  return {open,attach,clear};
+  function detach(){
+    releaseReader();
+    releaseReader=()=>{};
+  }
+  return {open,attach,clear,detach};
 })();

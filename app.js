@@ -4,6 +4,7 @@ const tasks = window.CHALLENGES || [];
 const levels = ['Easy','Medium','Hard'];
 const topics = [...new Set(tasks.map(t => t.topic))];
 const icons = {
+  list:'M3 6h1M8 6h13M3 12h1M8 12h13M3 18h1M8 18h13',
   help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2M12 17h.01',
   chart:'M4 4v16h16M9 15v-4m5 4V6m5 9V9',
   filters:'M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
@@ -112,7 +113,7 @@ function match(t,key,value) {
   return (key==='Topics'?t.topic:t.difficulty)===value;
 }
 const additions=tasks.filter(t=>t.id>=43);
-const newOnly=()=>location.hash==='#new';
+const newOnly=()=>location.hash==='#new'||location.hash.startsWith('#new/');
 function filters(){
   $('groups').innerHTML=Object.entries(rules).map(([key,values])=>`
     <div class="filter"><fieldset>
@@ -122,28 +123,57 @@ function filters(){
 }
 function reset(){
   $('query').value='';
+  $('order').value='topic';
   $('groups').querySelectorAll('input').forEach(el=>el.checked=false);
   Object.values(selected).forEach(s=>s.clear());
   collapsed.clear();
   render();
 }
-function tag(t){
-  return `<span class="level ${t.difficulty.toLowerCase()}">${t.difficulty}</span><span class="time">${icon('clock')}${t.minutes} min</span>`;
-}
 function review(t) {
   const title=record(t).review?'Remove from review':'Save for review';
   return `<button class="flag" data-review="${t.id}" aria-label="${title} · ${safe(t.title)}" title="${title}" aria-pressed="${record(t).review}">${icon('flag')}</button>`;
 }
+let current, visible = [];
+const narrow=matchMedia('(max-width:740px)');
+function browse(open) {
+  document.body.classList.toggle('browse',open);
+  if(open) {
+    const item=$('challenges').querySelector('[aria-current=page]');
+    if(item?.getClientRects().length)item.focus({preventScroll:true});
+    else $('query').focus();
+  }
+}
+function adjacent(step) {
+  const i=visible.indexOf(current);
+  return i===-1 ? (step>0?visible[0]:undefined) : visible[i+step];
+}
+function highlight(scroll=false) {
+  const id=current?.id;
+  for(const row of $('rows').querySelectorAll('[data-open]')){
+    if(+row.dataset.open===id) {
+      row.setAttribute('aria-current','page');
+      if(scroll){
+        const box=row.closest('.group > div');
+        if(box.hidden)box.previousElementSibling.querySelector('button').click();
+        row.scrollIntoView({block:'nearest'});
+      }
+    } else row.removeAttribute('aria-current');
+  }
+  $('prev').disabled=!current;
+  $('forward').disabled=!adjacent(1);
+  if(current && $('stage'))$('stage').value=record(current).status;
+}
 function row(t){
-  const checked=done(t);
-  return `<div class="item ${checked?'completed':''}">
-    <label class="check"><input type="checkbox" data-check="${t.id}" aria-label="${safe(t.title)} completed" ${checked?'checked':''}></label>
-    <button class="open" data-open="${t.id}"><span class="number">${number(t.id)}</span><span class="name">${safe(t.title)}</span>
-    ${record(t).status==='In progress'?'<span class="active">In progress</span>':''}${tag(t)}</button>${review(t)}</div>`;
+  const checked=done(t),r=record(t);
+  return `<div class="item ${checked?'completed':''} ${r.status==='In progress'?'started':''}">
+    <label class="check" title="${checked?'Mark incomplete':'Mark complete'}"><input type="checkbox" data-check="${t.id}" aria-label="${safe(t.title)} completed" ${checked?'checked':''}><span>${checked?'✓':number(t.id)}</span></label>
+    <button class="open" data-open="${t.id}" aria-label="${number(t.id)} ${safe(t.title)} · ${safe(r.status)}">
+      <span class="name">${safe(t.title)}</span>${r.review?icon('flag'):''}<small>${t.minutes}m</small>
+    </button></div>`;
 }
 function render(){
   const scope=newOnly()?additions:tasks;
-  $('summary').textContent=newOnly()?'New challenges · 43–60':tasks.length+' Python challenges across '+topics.length+' topics';
+
   $('scope').textContent=newOnly()?'View all '+tasks.length:'View '+additions.length+' new challenges';
   $('scope').href=newOnly()?'#all':'#new';
   $('groups').querySelectorAll('input').forEach(el=>{
@@ -153,20 +183,21 @@ function render(){
   });
   const total=tasks.filter(done).length;
   $('total').textContent=total+' / '+tasks.length;
-  $('pct').textContent=Math.round(total*100/tasks.length)+'%';
+
   $('bar').max=tasks.length;
   $('bar').value=total;
   const q=$('query').value.trim().toLowerCase();
   const filterActive=Object.values(selected).some(s=>s.size);
   $('show-filters').classList.toggle('on',filterActive);
   const results=scope.filter(t=>{
-    if(q&&![t.title,t.topic,t.scenario,number(t.id),t.input,t.expected,t.constraints,t.followup,t.dataset,...t.checks,...t.reading.map(r=>r.title)].join(' ').toLowerCase().includes(q))return false;
+    if(q&&![t.title,t.topic,t.scenario,number(t.id),t.input,t.expected,...t.tasks,t.constraints,t.followup,t.dataset,...t.checks,...t.reading.map(r=>r.title)].join(' ').toLowerCase().includes(q))return false;
     return Object.entries(selected).every(([key,values])=>!values.size||[...values].some(v=>match(t,key,v)));
   });
   $('apply').textContent='Show '+results.length+' challenge'+(results.length===1?'':'s');
   const mode=$('order').value;
   if(mode==='minutes')results.sort((a,b)=>a.minutes-b.minutes);
   if(mode==='difficulty')results.sort((a,b)=>levels.indexOf(a.difficulty)-levels.indexOf(b.difficulty));
+  visible=results;
   const labels=mode==='difficulty'?levels:mode==='topic'?topics:['Challenges'];
   const next=results.find(t=>record(t).status==='In progress')||results.find(t=>!done(t))||results[0];
   const text=next&&done(next)?'Review':next&&record(next).status==='In progress'?'Resume':total?'Continue':'Start practice';
@@ -181,9 +212,10 @@ function render(){
     const list=results.filter(t=>labels.length===1||t[mode]===label);
     if(!list.length)return '';
     return `<section class="group"><h3><button data-section="${safe(label)}" class="group-title" aria-expanded="${!collapsed.has(label)}" aria-controls="group-${i}">
-      ${icon(label)}<b>${safe(label)}</b><small>${list.filter(done).length} / ${list.length}</small>${icon('down')}
+      <b>${safe(label)}</b><small>${list.filter(done).length} / ${list.length}</small>${icon('down')}
     </button></h3><div id="group-${i}" ${collapsed.has(label)?'hidden':''}>${list.map(row).join('')}</div></section>`;
   }).join('');
+  highlight();
 }
 function show(title,html){
   datasets.clear();
@@ -193,30 +225,68 @@ function show(title,html){
   $('panel').scrollTop=0;
   $('close').focus({preventScroll:true});
 }
-function details(t){
+const emphasis=['login','failed','replayed','shared','failures','cost','CSV','Normalize','broken','nested','round trip','timeline','fixed','rolling','repeated','boundaries','lookup','responses','retries','safe','loop','DataFrame','findings','distinct','ownership','risk','audit','failure','shared','recovery','Isolate','regression','triage','mixed','quiet','never','quieter','release','unexpected','Brief','burst','offline','sign-ins','tree','Reconcile','manual','new','SQL','Lint','Replay','regression','time','coverage','affected','containment','evidence','Verify','automated','safe','partially'];
+function heading(t){
+  const word=emphasis[t.id-1],title=safe(t.title);
+  return word?title.replace(word,'<em>'+word+'</em>'):title;
+}
+function details(t,initial=false){
+  if(!t)return;
+  if($('panel').open)$('panel').close();
+  mobileFilter(false);
+  browse(false);
+  if(newOnly()&&t.id<43){
+    history.replaceState(null,'','#all');
+    reset();
+  }
+  $('help').removeAttribute('aria-current');
   const r=record(t);
-  show(number(t.id)+' · '+t.title,`
-    <div class="meta">${safe(t.topic)}${tag(t)}${review(t)}</div>
-    <p>${safe(t.scenario)}</p>
-    <h3>Input</h3><p>${safe(t.input)}</p>
-    <div id="challenge-data"><a id="original-file" class="secondary" download href="${safe(t.dataset)}">${icon('download')} ${safe(t.dataset.split('/').pop())}</a></div>
-    <h3>Expected result</h3><p>${safe(t.expected)}</p>
-    <h3>Constraints</h3><p>${safe(t.constraints)}</p>
-    <h3 id="checks-title">Check your work</h3><ul id="checks">${t.checks.map(c=>'<li>'+safe(c)+'</li>').join('')}</ul>
-    <h3>Follow-up</h3><p>${safe(t.followup)}</p>
-    <h3>Reading</h3><ul>${t.reading.map(d=>`<li><a href="${safe(d.url)}" target="_blank" rel="noopener noreferrer">${safe(d.title)} ↗</a></li>`).join('')}</ul>
-    <p class="muted">PyPy lessons · ${t.lesson.map(n=>'L'+number(n)).join(', ')}</p>
-    ${t.prerequisites.length?`<p class="muted">Prerequisites · ${t.prerequisites.map(id=>`<button class="link" data-open="${id}">${number(id)} ${safe(find(id)?.title||'')}</button>`).join(' · ')}</p>`:''}
-    <hr>
-    <label>Progress<select id="stage">${statuses.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></label>
-    <label>Notes and hints<textarea id="notes" maxlength="10000" placeholder="What did you need help with? What would you change next time?">${safe(r.notes)}</textarea></label>
-    <div class="between"><small id="autosave">${$('notice').hidden?'Changes save in this browser.':'Changes are temporary.'}</small><button class="primary" id="done">Close</button></div>`);
+  current=t;
+  const key=(newOnly()?'#new/':'#')+number(t.id);
+  if(location.hash!=='#datasets')history.replaceState(null,'',key);
+  document.title=number(t.id)+' · '+t.title+' — Detection & Response 60';
+  $('page').innerHTML=`
+    <div class="chapter"><span>${number(t.id)} &nbsp;/&nbsp; ${safe(t.topic)}</span><span>${safe(t.difficulty)} &nbsp;·&nbsp; ${t.minutes} min</span>${review(t)}</div>
+    <h1 id="page-title" tabindex="-1">${heading(t)}</h1>
+    <p class="intro">${safe(t.scenario)}</p>
+    <div class="layout">
+      <section class="input">
+        <h2 class="label">Source file</h2>
+        <div id="challenge-data"><a id="original-file" class="secondary" download href="${safe(t.dataset)}">${icon('download')} ${safe(t.dataset.split('/').pop())}</a></div>
+        <p>${safe(t.input)}</p>
+      </section>
+      <section class="assignment">
+        <h2>Your tasks</h2>
+        <ol class="task-steps">${t.tasks.map(step=>'<li>'+safe(step).replace(/\b[\w-]+\.(?:jsonl?|csv|txt)\b/g,'<code>$&</code>')+'</li>').join('')}</ol>
+        ${t.example?'<figure><figcaption>Example output · made-up data</figcaption><pre>'+safe(t.example)+'</pre></figure>':''}
+        ${t.tasksIncludeRules?'':'<h2>Rules</h2><p>'+safe(t.constraints)+'</p>'}
+        <details class="answer"><summary id="checks-title">Check your work</summary><ul id="checks">${t.checks.map(c=>'<li>'+safe(c)+'</li>').join('')}</ul></details>
+        <p class="extra"><b>Optional follow-up</b> &nbsp; ${safe(t.followup)}</p>
+      </section>
+      <section class="references">
+        ${t.id<=6?'<div><h2 class="label">Project connection</h2><p>Build a login evidence report from exercises 01–06. Combine login counts, failed attempts and shared addresses for an analyst to review.</p></div>':''}
+        <div><h2 class="label">Python reference</h2>${t.reading.map(d=>`<a href="${safe(d.url)}" target="_blank" rel="noopener noreferrer">${safe(d.title.replace(/^Python · /,''))} ↗</a>`).join('')}
+        <p>PyPy · ${t.lesson.map(n=>'L'+number(n)).join(', ')}</p></div>
+        ${t.prerequisites.length?`<div><h2 class="label">Prerequisites</h2>${t.prerequisites.map(id=>`<button class="link" data-open="${id}">${number(id)} · ${safe(find(id)?.title||'')}</button>`).join('')}</div>`:''}
+      </section>
+    </div>
+    <div class="journal">
+      <label class="between">Progress<select aria-label="Progress" id="stage">${statuses.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></label>
+      <label>Notes and hints<textarea id="notes" maxlength="10000" placeholder="What did you need help with? What would you change next time?">${safe(r.notes)}</textarea></label>
+      <small id="autosave">${$('notice').hidden?'Changes save in this browser.':'Changes are temporary.'}</small>
+    </div>`;
   datasets.attach(t);
   $('stage').onchange=e=>{update(t,{status:e.target.value,last:undefined,before:undefined});autosave()};
   $('notes').oninput=e=>{update(t,{notes:e.target.value},false);autosave()};
-  $('done').onclick=()=>$('panel').close();
   function autosave(){$('autosave').textContent=$('notice').hidden?'Saved in this browser.':'Temporary. Export before closing this page.'}
+  $('reader').scrollTop=0;
+  highlight(true);
+  if(!initial&&narrow.matches)$('page-title').focus({preventScroll:true});
 }
+$('prev').onclick=()=>adjacent(-1)?details(adjacent(-1)):guide();
+$('forward').onclick=()=>details(adjacent(1));
+$('back').onclick=()=>browse(true);
+$('return').onclick=()=>browse(false);
 $('rows').addEventListener('change',e=>{
   const t=find(e.target.dataset.check);
   if(!t)return;
@@ -229,16 +299,12 @@ $('rows').addEventListener('change',e=>{
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b)return;
-  if(b.dataset.open){
-    if(!$('panel').open)$('panel').dataset.from=b.dataset.open;
-    details(find(b.dataset.open));
-  }
+  if(b.dataset.open)details(find(b.dataset.open));
   if(b.dataset.review){
     const t=find(b.dataset.review);
-    const inDialog=$('panel').contains(b);
     update(t,{review:!record(t).review});
-    if(inDialog)b.outerHTML=review(t);
-    (inDialog?$('body'):$('rows')).querySelector('[data-review="'+t.id+'"]')?.focus({preventScroll:true});
+    b.outerHTML=review(t);
+    $('page').querySelector('.flag').focus({preventScroll:true});
   }
   if(b.dataset.section){
     const name=b.dataset.section,folded=collapsed.has(name);
@@ -257,35 +323,33 @@ $('reset').onclick=reset;
 $('close').onclick=()=>$('panel').close();
 $('panel').addEventListener('close',()=>{
   datasets.clear();
-  if(location.hash==='#datasets')history.replaceState(null,'',location.pathname+location.search);
-  const key=$('panel').dataset.from;
-  if(!key)return;
-  delete $('panel').dataset.from;
-  const origin=$('rows').querySelector('[data-open="'+key+'"]');
-  (origin || $('query')).focus({preventScroll:true});
+  if(location.hash==='#datasets')history.replaceState(null,'',current?'#'+number(current.id):location.pathname+location.search);
 });
-$('backup').onclick=backup;
 function mobileFilter(open){
-  $('filters').classList.toggle('visible',open);
+  $('filters').hidden=!open;
   $('show-filters').setAttribute('aria-expanded',String(open));
-  if(open){
-    $('filters').style.top=$('show-filters').closest('.tools').getBoundingClientRect().bottom-document.querySelector('main').getBoundingClientRect().top+8+'px';
-    $('reset').focus({preventScroll:true});
-  }
+  if(open)$('reset').focus({preventScroll:true});
 }
-$('show-filters').onclick=()=>mobileFilter(!$('filters').classList.contains('visible'));
+$('show-filters').onclick=()=>mobileFilter($('filters').hidden);
 document.addEventListener('click',e=>{
-  if(!e.target.closest('#filters,#show-filters')) mobileFilter(false);
+  if(!e.target.closest('#filters,#show-filters'))mobileFilter(false);
 });
 $('apply').onclick=()=>{mobileFilter(false);$('show-filters').focus()};
-window.matchMedia('(max-width:820px)').addEventListener('change',()=>mobileFilter(false));
+narrow.addEventListener('change',()=>{mobileFilter(false);browse(false)});
 document.addEventListener('keydown',e=>{
   if($('panel').open)return;
-  if(e.key==='Escape'&&$('filters').classList.contains('visible')){
+  if(e.key==='Escape'&&!$('filters').hidden){
     mobileFilter(false);$('show-filters').focus();return;
   }
-  if(e.key==='/'&&!e.metaKey&&!e.altKey&&!e.ctrlKey&&e.target!==$('query')){
-    e.preventDefault();$('query').focus();
+  if(e.key==='Escape'&&document.body.classList.contains('browse')){browse(false);return}
+  if(e.metaKey||e.altKey||e.ctrlKey||e.target.closest('input,select,textarea,[contenteditable]'))return;
+  if(e.key==='/'){
+    e.preventDefault();if(narrow.matches)browse(true);mobileFilter(false);$('query').focus();
+  }
+  if(e.target.closest('.open')&&['ArrowDown','ArrowUp'].includes(e.key)){
+    const buttons=[...$('rows').querySelectorAll('.open')].filter(b=>b.getClientRects().length);
+    const dest=buttons[buttons.indexOf(e.target)+(e.key==='ArrowDown'?1:-1)];
+    if(dest){e.preventDefault();dest.focus()}
   }
 });
 $('panel').onclick=e=>{
@@ -293,36 +357,68 @@ $('panel').onclick=e=>{
   const r=$('panel').getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('panel').close();
 };
+document.querySelector('.skip').onclick=e=>{
+  e.preventDefault();
+  browse(false);
+  $('page-title')?.focus();
+};
+function route(){
+  if(location.hash==='#datasets'&&$('page-title')){datasets.open();return}
+  const scope=newOnly()?additions:tasks;
+  const requested=find(location.hash.replace(/^#(?:new\/)?/,''));
+  if(!current||location.hash==='#all'||location.hash==='#new')reset();else render();
+  if(location.hash==='#guide'||(!location.hash&&!Object.keys(records).length))return guide();
+  details(scope.includes(requested)?requested:scope.find(t=>record(t).status==='In progress')||scope.find(t=>!done(t))||scope[0],true);
+}
 if(tasks.length){
-  $('bar').max=tasks.length;
-  window.addEventListener('hashchange',()=>{
-    if(location.hash==='#datasets'){datasets.open();return}
-    if($('generator')&&$('panel').open)$('panel').close();
-    $('order').value='topic';
-    reset();
-  });
-  filters();render();
+  filters();route();
+  window.addEventListener('hashchange',route);
 }else{
   $('rows').textContent='Challenge data unavailable. Check that challenges.js is in the site folder and reload.';
   $('next').disabled=true;
 }
-$('help').onclick=()=>show('How it works',`
-  <p>Each challenge uses a small synthetic dataset. Open the first one if you’re new to Python, or filter by topic and start where you need practice.</p>
-  <ol>
-    <li>Read the brief and predict the result for one example.</li>
-    <li>Download the file and write your solution in your own editor. Use the linked reading when you need it.</li>
-    <li>Run your code locally and compare the output with the checks. Explain one tradeoff you made.</li>
-    <li>Check the box to mark a challenge complete. The list relies on your assessment. It never runs or uploads your code.</li>
-  </ol>
-  <h3>Try different data</h3>
-  <p>Choose <b>Fresh data</b> in a challenge to get a new file and matching checks. Reuse its seed to practice with the same file later. Choose <b>Use original</b> to reset the file for all challenges that share it.</p>
-  <p>Open <b>Datasets</b> for larger logs you can use in your own investigations.</p>
-  <h3>Practice an investigation</h3>
-  <p>Start with 43–45 to connect sign-ins, processes and cloud activity. Use 54–56 for a full incident review. The AI and automation exercises run on sample records without external services.</p>
-  <h3>Track what sticks</h3>
-  <p>Choose a progress level inside the challenge. Use <b>Completed with guidance</b> if you needed hints and <b>Independent</b> if you worked from documentation alone. Try the follow-up on another day before choosing <b>Retained</b>.</p>
-  <p>Bookmark a challenge for review without changing its completion status. Use <b>My progress</b> to make a private backup of your progress and notes.</p>
-  <p class="muted">Times are estimates. All topics are available from the start.</p>`);
+function guide(){
+  browse(false);
+  mobileFilter(false);
+  if($('panel').open)$('panel').close();
+  datasets.detach();
+  current=null;
+  if(newOnly()){
+    history.replaceState(null,'','#all');
+    reset();
+  }
+  history.replaceState(null,'','#guide');
+  document.title='How it works — Detection & Response 60';
+  $('help').setAttribute('aria-current','page');
+  const start=tasks.find(t=>record(t).status==='In progress')||tasks.find(t=>!done(t))||tasks[0];
+  $('page').innerHTML=`
+    <div class="chapter">Introduction</div>
+    <h1 id="page-title" tabindex="-1">How it <em>works</em></h1>
+    <p class="intro">Practice Python on synthetic security logs. Start with a few sign-ins and work up to investigating an incident across multiple systems.</p>
+    <div class="guide">
+      <section class="assignment">
+        <h2>Your first exercise</h2>
+        <ol class="task-steps">
+          <li>Pick a challenge and read the tasks. Predict the output for one or two records.</li>
+          <li>Download the source file. Save it beside your Python script and write the solution in your editor.</li>
+          <li>Run the script locally. Open <b>Check your work</b> to compare your results, then try the optional follow-up.</li>
+        </ol>
+        <button class="primary" data-open="${start.id}">${number(start.id)} · ${safe(start.title)} ${icon('arrow')}</button>
+      </section>
+      <h2>Try another dataset</h2>
+      <p>Choose <b>Fresh data</b> for a new file and matching checks. A seed lets you reproduce the same file. <b>Use original</b> resets it for every exercise that shares that dataset.</p>
+      <p>Open <b>Datasets</b> to generate larger logs for your own investigations.</p>
+      <h2>Track your practice</h2>
+      <p>Set your progress below each exercise. Choose <b>Completed with guidance</b> if you used hints, <b>Independent</b> if you solved it with documentation alone, or <b>Retained</b> after a successful retry on another day.</p>
+      <p>Bookmark an exercise to review later. Your notes and progress stay in this browser. Use <b>My progress</b> to export a backup or import it on another device.</p>
+      <h2>Build toward an investigation</h2>
+      <p>Combine exercises 01–06 into a login report. Later, connect sign-ins to processes and cloud activity in 43–45. In 54–56, use the evidence to decide what to contain and explain your reasoning.</p>
+    </div>`;
+  $('reader').scrollTop=0;
+  highlight();
+  if(narrow.matches)$('page-title').focus({preventScroll:true});
+}
+$('help').onclick=guide;
 function progressReport(){
   const flagged=tasks.filter(t=>record(t).review);
   const days=new Set(tasks.flatMap(t=>record(t).days||[]));
@@ -356,7 +452,12 @@ function progressReport(){
       report.innerHTML=`<hr><p>Replace your progress and notes with this backup? It includes ${Object.keys(incoming).length} challenge records. Export first to keep a copy of your current progress.</p><div class="actions"><button id="replace" class="primary">Replace progress</button><button class="secondary" id="cancel">Cancel</button></div>`;
       $('cancel').onclick=()=>{report.innerHTML=''};
       $('replace').onclick=()=>{
-        records=incoming;readError=false;save();render();progressReport();
+        records=incoming;readError=false;save();render();
+        if(current){
+          $('notes').value=record(current).notes;
+          $('page').querySelector('.flag').outerHTML=review(current);
+        }
+        progressReport();
         $('report').textContent=$('notice').hidden?'Backup restored.':'Restored for this session only.';
       };
     }catch{
