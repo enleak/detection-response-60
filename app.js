@@ -1,6 +1,9 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const tasks = window.CHALLENGES || [];
+const guides = window.PRACTICE_GUIDES || {};
+let guidedMode = true;
+try { guidedMode = localStorage.getItem('dr-practice-mode') !== 'challenge'; } catch {}
 const levels = ['Easy','Medium','Hard'];
 const topics = [...new Set(tasks.map(t => t.topic))];
 const icons = {
@@ -54,6 +57,7 @@ function validate(content) {
   for(const [k,v] of Object.entries(content.records)){
     if(!find(k)||k!==String(Number(k))||!v||!statuses.includes(v.status)||typeof v.review!=='boolean'||typeof v.notes!=='string'||v.notes.length>10000) throw Error('Invalid record');
     if(('last' in v&&!statuses.slice(2).includes(v.last))||('before' in v&&!statuses.slice(0,2).includes(v.before))) throw Error('Invalid saved level');
+    if('guided' in v && (!Array.isArray(v.guided)||v.guided.length>100||v.guided.some(key=>typeof key!=='string'||!/^\d{1,2}\.\d{1,2}$/.test(key)))) throw Error('Invalid checklist');
     if('days' in v && (!Array.isArray(v.days)||v.days.some(d=>typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d)))) throw Error('Invalid practice date');
   }
   return content.records;
@@ -85,7 +89,7 @@ function dayKey(d=new Date()){
   return [d.getFullYear(),number(d.getMonth()+1),number(d.getDate())].join('-');
 }
 function update(t,change,redraw=true) {
-  if(('status' in change && change.status!=='Not started') || change.notes?.trim()){
+  if(('status' in change && change.status!=='Not started') || change.notes?.trim() || change.guided?.length > (record(t).guided?.length || 0)){
     change.days=[...new Set([...(record(t).days||[]),dayKey()])];
   }
   records[t.id]={...record(t),...change};
@@ -230,6 +234,67 @@ function heading(t){
   const word=emphasis[t.id-1],title=safe(t.title);
   return word?title.replace(word,'<em>'+word+'</em>'):title;
 }
+const prose = text => safe(text).replace(/`([^`]+)`/g,'<code>$1</code>');
+function exerciseHash(t) {
+  return (newOnly()?'#new/':'#')+number(t.id)+(guidedMode && guides[t.id]?'/guided':'');
+}
+function exampleMarkup(example){
+  if(!example)return '';
+  return `<details class="support example">
+    <summary>Example · ${safe(example.title)}</summary>
+    <pre>${safe(example.code)}</pre>
+    <details class="support output">
+      <summary>Show output and explanation</summary>
+      <pre>${safe(example.out)}</pre>
+      <p>${prose(example.why)}</p>
+    </details>
+  </details>`;
+}
+function referenceLink(d) {
+  return `<a href="${safe(d.url)}" target="_blank" rel="noopener noreferrer">${safe(d.title.replace(/^Python · /,''))} ↗</a>`;
+}
+function renderGuide(t){
+  const g=guides[t.id];
+  if(!g)return;
+  const refs=t.reading.concat(g.extra||[]);
+  const checked=new Set(record(t).guided||[]);
+  const key=(i,j)=>`${i+1}.${j+1}`;
+  const resume=g.steps.findIndex((step,i)=>step.tasks.some((_,j)=>!checked.has(key(i,j))));
+  $('guided').innerHTML=`<p class="goal">${prose(t.expected)}</p>`+g.steps.map((step,i)=>`
+    <details class="step" ${i===resume?'open':''}>
+      <summary><i>${i+1}.</i><span>${prose(step.title)}</span></summary>
+      <div class="step-body">
+        ${step.concept?`<p>${prose(step.concept)}</p>`:''}
+        ${step.tasks.map((task,j)=>`<label><input type="checkbox" value="${key(i,j)}" ${checked.has(key(i,j))?'checked':''}><span>${prose(task)}</span></label>`).join('')}
+        ${step.refs.length?`<div class="step-links">${step.refs.map(index=>referenceLink(refs[index])).join('')}</div>`:''}
+        <details class="support"><summary>Hint</summary><p>${prose(step.hint)}</p></details>
+        ${exampleMarkup(step.example)}
+      </div>
+    </details>`).join('');
+  $('transfer').innerHTML=`<p><b>Explain it</b> ${prose(g.explain)}</p><p><b>Change the input</b> ${prose(g.retry)}</p>`;
+  const boxes=[...$('guided').querySelectorAll('input')];
+  function tally(){
+    const marks=boxes.filter(box=>box.checked).map(box=>box.value);
+    $('tally').textContent=`${marks.length} / ${boxes.length} tasks`;
+    for(const step of $('guided').querySelectorAll('.step')){
+      step.classList.toggle('finished',!step.querySelector('input:not(:checked)'));
+    }
+    return marks;
+  }
+  tally();
+  $('guided').onchange=()=>update(t,{guided:tally()},false);
+}
+function applyMode(t){
+  const active=guidedMode && !!guides[t.id];
+  $('challenge').hidden=active;
+  $('reading').hidden=active;
+  $('reference-label').textContent=active?'Related lessons':'Python reference';
+  $('guided').hidden=$('transfer').hidden=$('tally').hidden=!active;
+  $('modes').hidden=!guides[t.id];
+  for(const button of $('modes').querySelectorAll('button')){
+    button.setAttribute('aria-pressed', String(button.getAttribute('aria-controls')===(active?'guided':'challenge')));
+  }
+}
 function details(t,initial=false){
   if(!t)return;
   if($('panel').open)$('panel').close();
@@ -242,7 +307,7 @@ function details(t,initial=false){
   $('help').removeAttribute('aria-current');
   const r=record(t);
   current=t;
-  const key=(newOnly()?'#new/':'#')+number(t.id);
+  const key=exerciseHash(t);
   if(location.hash!=='#datasets')history.replaceState(null,'',key);
   document.title=number(t.id)+' · '+t.title+' — Detection & Response 60';
   $('page').innerHTML=`
@@ -256,16 +321,24 @@ function details(t,initial=false){
         <p>${safe(t.input)}</p>
       </section>
       <section class="assignment">
-        <h2>Your tasks</h2>
-        <ol class="task-steps">${t.tasks.map(step=>'<li>'+safe(step).replace(/\b[\w-]+\.(?:jsonl?|csv|txt)\b/g,'<code>$&</code>')+'</li>').join('')}</ol>
+        <div id="modes" role="group" aria-label="Practice mode">
+          <button aria-controls="guided">Guided</button>
+          <button aria-controls="challenge">Challenge</button>
+          <small id="tally" aria-live="polite"></small>
+        </div>
+        <div id="challenge">
+          <h2>Your tasks</h2>
+          <ol class="task-steps">${t.tasks.map(step=>'<li>'+safe(step).replace(/\b[\w-]+\.(?:jsonl?|csv|txt)\b/g,'<code>$&</code>')+'</li>').join('')}</ol>
+        </div>
+        <div id="guided" hidden></div>
         ${t.example?'<figure><figcaption>Example output · made-up data</figcaption><pre>'+safe(t.example)+'</pre></figure>':''}
         ${t.tasksIncludeRules?'':'<h2>Rules</h2><p>'+safe(t.constraints)+'</p>'}
-        <details class="answer"><summary id="checks-title">Check your work</summary><ul id="checks">${t.checks.map(c=>'<li>'+safe(c)+'</li>').join('')}</ul></details>
+        <details class="answer"><summary id="checks-title">Check your work</summary><ul id="checks">${t.checks.map(c=>'<li>'+safe(c)+'</li>').join('')}</ul><div id="transfer" hidden></div></details>
         <p class="extra"><b>Optional follow-up</b> &nbsp; ${safe(t.followup)}</p>
       </section>
       <section class="references">
         ${t.id<=6?'<div><h2 class="label">Project connection</h2><p>Build a login evidence report from exercises 01–06. Combine login counts, failed attempts and shared addresses for an analyst to review.</p></div>':''}
-        <div><h2 class="label">Python reference</h2>${t.reading.map(d=>`<a href="${safe(d.url)}" target="_blank" rel="noopener noreferrer">${safe(d.title.replace(/^Python · /,''))} ↗</a>`).join('')}
+        <div><h2 class="label" id="reference-label">Python reference</h2><div id="reading">${t.reading.map(referenceLink).join('')}</div>
         <p>PyPy · ${t.lesson.map(n=>'L'+number(n)).join(', ')}</p></div>
         ${t.prerequisites.length?`<div><h2 class="label">Prerequisites</h2>${t.prerequisites.map(id=>`<button class="link" data-open="${id}">${number(id)} · ${safe(find(id)?.title||'')}</button>`).join('')}</div>`:''}
       </section>
@@ -274,6 +347,16 @@ function details(t,initial=false){
       <label class="between">Progress<select aria-label="Progress" id="stage">${statuses.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></label>
       <label>Notes and hints<textarea id="notes" maxlength="10000" placeholder="What did you need help with? What would you change next time?">${safe(r.notes)}</textarea></label>
     </div>`;
+  renderGuide(t);
+  applyMode(t);
+  $('modes').onclick=e=>{
+    const button=e.target.closest('button');
+    if(!button)return;
+    guidedMode=button.getAttribute('aria-controls')==='guided';
+    try { localStorage.setItem('dr-practice-mode',guidedMode?'guided':'challenge'); } catch {}
+    applyMode(t);
+    history.replaceState(null,'',exerciseHash(t));
+  };
   datasets.attach(t);
   $('stage').onchange=e=>update(t,{status:e.target.value,last:undefined,before:undefined});
   $('notes').oninput=e=>update(t,{notes:e.target.value},false);
@@ -321,7 +404,7 @@ $('reset').onclick=reset;
 $('close').onclick=()=>$('panel').close();
 $('panel').addEventListener('close',()=>{
   datasets.clear();
-  if(location.hash==='#datasets')history.replaceState(null,'',current?'#'+number(current.id):location.pathname+location.search);
+  if(location.hash==='#datasets')history.replaceState(null,'',current?exerciseHash(current):location.pathname+location.search);
 });
 function mobileFilter(open){
   $('filters').hidden=!open;
@@ -363,7 +446,8 @@ document.querySelector('.skip').onclick=e=>{
 function route(){
   if(location.hash==='#datasets'&&$('page-title')){datasets.open();return}
   const scope=newOnly()?additions:tasks;
-  const requested=find(location.hash.replace(/^#(?:new\/)?/,''));
+  const requested=find(location.hash.replace(/^#(?:new\/)?/,'').replace(/\/guided$/,''));
+  if(requested && location.hash.endsWith('/guided'))guidedMode=true;
   if(!current||location.hash==='#all'||location.hash==='#new')reset();else render();
   if(location.hash==='#guide'||(!location.hash&&!Object.keys(records).length))return guide();
   details(scope.includes(requested)?requested:scope.find(t=>record(t).status==='In progress')||scope.find(t=>!done(t))||scope[0],true);
@@ -403,6 +487,10 @@ function guide(){
         </ol>
         <button class="primary" data-open="${start.id}">${number(start.id)} · ${safe(start.title)} ${icon('arrow')}</button>
       </section>
+      <h2>Choose how much help you want</h2>
+      <p>Exercises open in <b>Guided</b> with smaller tasks and links to the docs. Try each step before opening its hint. Predict what a short example will print, then try the idea on your own data.</p>
+      <p>Switch to <b>Challenge</b> to work from the brief alone. This browser remembers your choice.</p>
+      <p>Guided reopens at the first unfinished step. Checking off tasks saves your place. Set your exercise level separately under <b>Progress</b>.</p>
       <h2>Try another dataset</h2>
       <p>Choose <b>Fresh data</b> for a new file and matching checks. A seed lets you reproduce the same file. <b>Use original</b> resets it for every exercise that shares that dataset.</p>
       <p>Open <b>Datasets</b> to generate larger logs for your own investigations.</p>
@@ -425,7 +513,7 @@ function progressReport(){
   const recent=[...days].filter(d=>d>=dayKey(since)&&d<=dayKey()).sort();
   show('My progress',`
     <p>${tasks.filter(done).length} of ${tasks.length} challenges completed</p>
-    <p class="muted">${recent.length} practice ${recent.length===1?'day':'days'} in the last 30 days. Updating a level or writing a note counts once per day.</p>
+    <p class="muted">${recent.length} practice ${recent.length===1?'day':'days'} in the last 30 days. Checking off a task, updating a level or writing a note counts once per day.</p>
     ${statuses.map((s,i)=>`<div class="collection"><span>${i===2?'Completed without a level':s}</span><b>${tasks.filter(t=>record(t).status===s).length}</b></div>`).join('')}
     <h3>For review (${flagged.length})</h3>
     ${flagged.length?flagged.map(t=>`<div class="collection"><button class="link" data-open="${t.id}">${number(t.id)} · ${safe(t.title)}</button></div>`).join(''):'<p>Use the bookmark on a challenge to add it here.</p>'}
@@ -452,6 +540,7 @@ function progressReport(){
       $('replace').onclick=()=>{
         records=incoming;readError=false;save();render();
         if(current){
+          renderGuide(current);
           $('notes').value=record(current).notes;
           $('page').querySelector('.flag').outerHTML=review(current);
         }
